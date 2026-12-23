@@ -17,7 +17,7 @@ import '../../case_study/case_study_page.dart';
 class WorkSection extends StatelessWidget {
   const WorkSection({super.key});
 
-  static const _hold = 1.45;
+  static const _hold = 1.25;
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +166,7 @@ class _PanelText extends StatelessWidget {
           child: Text(
             project.name.value,
             style: context.display(
-              context.fluid(0.085, 46, 142),
+              context.fluid(0.05, 35, 76),
               color: w.text,
               weight: FontWeight.w600,
             ),
@@ -176,7 +176,7 @@ class _PanelText extends StatelessWidget {
         Text(
           project.description.value,
           style: context.body(
-            size: compact ? 17 : 23,
+            size: compact ? 16 : 19,
             color: w.text,
             weight: FontWeight.w400,
             height: 1.45,
@@ -197,7 +197,7 @@ class _PanelText extends StatelessWidget {
                       f.value,
                       textDirection: TextDirection.ltr,
                       style: context.display(
-                        compact ? 28 : 44,
+                        compact ? 23 : 31,
                         color: w.accent,
                       ),
                     ),

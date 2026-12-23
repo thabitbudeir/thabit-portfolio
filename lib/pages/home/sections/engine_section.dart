@@ -184,7 +184,7 @@ class _Weight extends StatelessWidget {
               ),
               Text(
                 value.round().toString(),
-                style: context.display(22, color: c.ink),
+                style: context.display(18, color: c.ink),
               ),
             ],
           ),
@@ -263,7 +263,7 @@ class _BidRow extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: 38,
-                    child: Text('$rank', style: context.display(28, color: fg)),
+                    child: Text('$rank', style: context.display(21, color: fg)),
                   ),
                   Expanded(
                     child: Column(
@@ -301,7 +301,7 @@ class _BidRow extends StatelessWidget {
                   Text(
                     (v * 100).round().toString(),
                     style: context.display(
-                      context.compact ? 30 : 38,
+                      context.compact ? 23 : 28,
                       color: fg,
                     ),
                   ),

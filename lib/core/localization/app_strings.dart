@@ -156,9 +156,9 @@ class AppStrings {
   );
   static String get nowLearning => get('Learning', 'أتعلّم', 'Ich lerne');
   static String get nowLearningV => get(
-    'Advanced Flutter architecture',
-    'معمارية Flutter المتقدمة',
-    'Fortgeschrittene Flutter-Architektur',
+    'Advanced Flutter architecture, and English at B2',
+    'معمارية Flutter المتقدمة، والإنكليزية مستوى B2',
+    'Fortgeschrittene Flutter-Architektur und Englisch auf B2',
   );
   static String get nowExploring => get('Exploring', 'أستكشف', 'Ich erforsche');
   static String get nowExploringV => get(
@@ -191,6 +191,8 @@ class AppStrings {
   );
 
   // Path
+  static String get now => get('Now', 'الآن', 'Jetzt');
+  static String get untilNow => get('now', 'حتى الآن', 'heute');
   static String get pathTitle =>
       get('How I got here.', 'كيف وصلت إلى هنا.', 'Wie ich hierher kam.');
   static String get certTitle => get('Certificates', 'الشهادات', 'Zertifikate');
@@ -228,9 +230,9 @@ class AppStrings {
   static String get identityMarkTitle =>
       get('The monogram', 'المونوغرام', 'Das Monogramm');
   static String get identityMarkBody => get(
-    'The sharp horizontal stroke of the signature became the bar of the T. The hand-drawn curves became the geometric arcs of the B. Straight lines for strength, curves for flexibility.',
-    'الخط الأفقي الحاد في التوقيع صار عارضة حرف T، والانحناءات اليدوية صارت أقواس حرف B الهندسية. خطوط مستقيمة للقوة، ومنحنيات للمرونة.',
-    'Der scharfe waagerechte Strich der Unterschrift wurde zum Balken des T, die Handkurven zu den geometrischen Bögen des B. Gerade Linien für Stärke, Kurven für Flexibilität.',
+    'The bar of the T rises at the angle of the stroke that opens my signature. Under it, one stem serves both letters and two solid arcs complete the B. It stays readable at the size of a browser tab.',
+    'عارضة حرف T ترتفع بزاوية الخط الذي يبدأ به توقيعي. وتحتها ساق واحدة تخدم الحرفين، وقوسان مصمتان يكملان حرف B. ويبقى الرمز مقروءاً حتى بحجم أيقونة المتصفح.',
+    'Der Balken des T steigt im Winkel des Strichs, mit dem meine Unterschrift beginnt. Darunter trägt ein Stamm beide Buchstaben, zwei massive Bögen vollenden das B. Das Zeichen bleibt selbst im Browser-Tab lesbar.',
   );
   static String get identityColorTitle => get('Colour', 'الألوان', 'Farbe');
   static String get identityColorBody => get(

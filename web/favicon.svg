@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="geometricPrecision">
-  <rect width="64" height="64" rx="4" fill="#1A1D21"/>
-  <g stroke="#BFC3C9" stroke-width="3.2" fill="none" stroke-linecap="square">
-    <line x1="14" y1="18" x2="50" y2="18"/>
-    <line x1="32" y1="18" x2="32" y2="46"/>
-    <path d="M32 30 h9 a6 6 0 0 1 0 12 h-9"/>
-    <path d="M32 22 h8 a5 5 0 0 1 0 10 h-8"/>
-  </g>
-  <line x1="14" y1="50" x2="44" y2="50" stroke="#BFC3C9" stroke-width="1.5" opacity="0.55"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="#2E27B4"/><path fill="#fff" transform="translate(50 50) scale(0.74) translate(-48 -53)" d="M6 31L90 15V30.5L6 46.5ZM28 48.6L44.5 45.4V91H28ZM51 44.2L65 41.5A10.6 10.6 0 0 1 69 62.3L51 65.8ZM51 72.2L70 68.5A11.3 11.3 0 0 1 72 91H51Z"/></svg>

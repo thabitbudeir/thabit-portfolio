@@ -50,9 +50,9 @@ class _Summary extends StatelessWidget {
       (
         AppStrings.sumNow,
         AppStrings.get(
-          'Flutter trainee at UNRWA, volunteer developer at the Local Development Committee',
-          'متدرّب Flutter في الأونروا، ومطوّر متطوّع في لجنة التنمية المحلية',
-          'Flutter-Training bei UNRWA, ehrenamtlicher Entwickler im Local Development Committee',
+          'Working at GAPAR, B2 English course at UNRWA, volunteer developer at the Local Development Committee',
+          'أعمل في الهيئة العامة للاجئين الفلسطينيين العرب، وأتدرّب على الإنكليزية مستوى B2 في الأونروا، ومطوّر متطوّع في لجنة التنمية المحلية',
+          'Tätig bei GAPAR, Englischkurs B2 bei UNRWA, ehrenamtlicher Entwickler im Local Development Committee',
         ),
       ),
       (
@@ -89,7 +89,7 @@ class _Summary extends StatelessWidget {
                               'ثابت بدير',
                               'Thabit Budeir',
                             ),
-                            style: context.display(context.compact ? 32 : 44),
+                            style: context.display(context.compact ? 25 : 31),
                           ),
                         ),
                         IconButton(

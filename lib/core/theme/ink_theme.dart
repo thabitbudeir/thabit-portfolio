@@ -124,7 +124,7 @@ extension InkContext on BuildContext {
       fontWeight: weight,
       height: rtl ? 1.4 : 1.1,
       // Letter-spacing would break the joins between Arabic letters.
-      letterSpacing: rtl ? 0 : -0.03 * size,
+      letterSpacing: rtl ? 0 : -0.02 * size,
       color: color ?? ink.text,
     );
   }
@@ -136,7 +136,8 @@ extension InkContext on BuildContext {
     double? height,
   }) {
     return GoogleFonts.alexandria(
-      fontSize: size,
+      // Reading text runs a little small; labels under 15 keep their size.
+      fontSize: size > 15 ? size * 0.92 : size,
       fontWeight: weight,
       height: height ?? (AppStrings.isRTL ? 1.9 : 1.65),
       letterSpacing: 0,

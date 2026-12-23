@@ -58,7 +58,7 @@ class _SkillsSectionState extends State<SkillsSection> {
           ),
           SizedBox(height: context.compact ? 26 : 44),
           Wrap(
-            spacing: context.fluid(0.028, 16, 42),
+            spacing: context.fluid(0.02, 16, 30),
             runSpacing: context.compact ? 2 : 6,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
@@ -73,7 +73,7 @@ class _SkillsSectionState extends State<SkillsSection> {
                   builder: (context, active, _) => AnimatedDefaultTextStyle(
                     duration: Duration(milliseconds: context.calm ? 0 : 260),
                     style: context.display(
-                      context.fluid(0.056, 32, 84),
+                      context.fluid(0.028, 22, 40),
                       color: skillOn(s)
                           ? c.ink
                           : c.text.withValues(alpha: 0.17),

@@ -8,7 +8,9 @@ import '../../core/theme/ink_theme.dart';
 import '../../core/utils/links.dart';
 import '../../core/widgets/command_menu.dart';
 import '../../core/widgets/dock.dart';
+import '../../core/widgets/shot_wall.dart';
 import '../../data/models/project.dart';
+import '../../data/project_worlds.dart';
 import '../case_study/case_study_page.dart';
 import '../identity/identity_page.dart';
 import 'sections/about_section.dart';
@@ -28,9 +30,16 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<HomePage>
+    with SingleTickerProviderStateMixin {
   final _scroll = SmoothScrollController();
   final _active = ValueNotifier(-1);
+  late final _veil = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 200),
+    reverseDuration: const Duration(milliseconds: 420),
+  );
+  int _jump = 0;
 
   // In page order: work, engine, about, skills, path, contact.
   final _keys = List.generate(6, (_) => GlobalKey());
@@ -39,11 +48,28 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _scroll.addListener(_track);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _warmUp());
+  }
+
+  /// Decodes the project screens one at a time before they are reached, so
+  /// nothing pops in or drops a frame on the way down.
+  Future<void> _warmUp() async {
+    for (final p in ProjectData.projects) {
+      for (final shot in ProjectWorld.of(p).shots) {
+        if (!mounted) return;
+        await precacheImage(
+          ShotWall.image(shot.asset),
+          context,
+          onError: (_, _) {},
+        );
+      }
+    }
   }
 
   @override
   void dispose() {
     _scroll.dispose();
+    _veil.dispose();
     _active.dispose();
     super.dispose();
   }
@@ -62,26 +88,42 @@ class _HomePageState extends State<HomePage> {
     _active.value = at;
   }
 
-  void _to(double offset) {
+  Future<void> _to(double offset) async {
     final target = offset.clamp(0.0, _scroll.position.maxScrollExtent);
     if (context.calm) {
       _scroll.jumpTo(target);
       return;
     }
-    // Far jumps skip most of the distance instead of racing through scenes.
-    final far = context.vh * 1.6;
+    final jump = ++_jump;
     final d = target - _scroll.offset;
-    if (d.abs() > far) _scroll.jumpTo(target - far * d.sign);
+    // Near sections are scrolled to. Far ones are reached behind a short fade
+    // instead of racing through every scene on the way.
+    if (d.abs() <= context.vh * 1.5) {
+      _veil.reverse();
+      _scroll.animateTo(
+        target,
+        duration: const Duration(milliseconds: 850),
+        curve: Curves.easeInOutCubic,
+      );
+      return;
+    }
+    await _veil.forward();
+    if (!mounted || jump != _jump) return;
+    _scroll.jumpTo(target - 70 * d.sign);
+    _veil.reverse();
     _scroll.animateTo(
       target,
-      duration: const Duration(milliseconds: 900),
-      curve: Curves.easeInOutCubic,
+      duration: const Duration(milliseconds: 620),
+      curve: Curves.easeOutCubic,
     );
   }
 
   void _go(int i) {
     // The headline of the projects is the last frame of the opening scene.
-    if (i == 0) return _to(StageSection.floodedAt(context.vh));
+    if (i == 0) {
+      _to(StageSection.floodedAt(context.vh));
+      return;
+    }
     final c = _keys[i].currentContext;
     final top = c == null ? null : contentTopOf(c);
     if (top != null) _to(top);
@@ -204,6 +246,15 @@ class _HomePageState extends State<HomePage> {
                       children: [
                         for (final s in sections) RepaintBoundary(child: s),
                       ],
+                    ),
+                  ),
+                  IgnorePointer(
+                    child: FadeTransition(
+                      opacity: _veil,
+                      child: ColoredBox(
+                        color: paper,
+                        child: const SizedBox.expand(),
+                      ),
                     ),
                   ),
                   Align(

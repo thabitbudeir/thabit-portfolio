@@ -38,7 +38,7 @@ class _IdentityPageState extends State<IdentityPage> {
   @override
   Widget build(BuildContext context) {
     final compact = context.compact;
-    final gap = SizedBox(height: compact ? 64 : 120);
+    final gap = SizedBox(height: compact ? 52 : 88);
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.escape): () =>
@@ -66,7 +66,7 @@ class _IdentityPageState extends State<IdentityPage> {
                       children: [
                         Text(
                           AppStrings.identityTitle,
-                          style: context.display(context.fluid(0.075, 42, 118)),
+                          style: context.display(context.fluid(0.042, 30, 60)),
                         ),
                         const SizedBox(height: 12),
                         const SignatureMorph(),
@@ -84,7 +84,7 @@ class _IdentityPageState extends State<IdentityPage> {
                         gap,
                         Text(
                           AppStrings.identityElements,
-                          style: context.display(context.fluid(0.045, 32, 66)),
+                          style: context.display(context.fluid(0.029, 24, 42)),
                         ),
                         const SizedBox(height: 32),
                         const _Marks(),
@@ -151,7 +151,7 @@ class _Text extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(title, style: context.display(context.fluid(0.032, 26, 44))),
+      Text(title, style: context.display(context.fluid(0.02, 20, 28))),
       const SizedBox(height: 14),
       ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 640),

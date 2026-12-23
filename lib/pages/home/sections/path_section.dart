@@ -11,7 +11,7 @@ import '../../../data/models/certificate.dart';
 import '../../../data/models/experience.dart';
 import 'section.dart';
 
-/// Four steps along one pen stroke, then the certificates as sheets on a desk.
+/// The steps so far along one pen stroke, then the certificates as sheets on a desk.
 class PathSection extends StatelessWidget {
   const PathSection({super.key});
 
@@ -22,7 +22,7 @@ class PathSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionTitle(AppStrings.pathTitle),
-          SizedBox(height: context.compact ? 40 : 72),
+          SizedBox(height: context.compact ? 32 : 52),
           ScrollTrack(
             builder: (context, track) {
               final t = context.calm
@@ -48,10 +48,10 @@ class PathSection extends StatelessWidget {
               );
             },
           ),
-          SizedBox(height: context.compact ? 56 : 110),
+          SizedBox(height: context.compact ? 48 : 80),
           Text(
             AppStrings.certTitle,
-            style: context.display(context.fluid(0.034, 27, 46)),
+            style: context.display(context.fluid(0.023, 22, 32)),
           ),
           const SizedBox(height: 8),
           Text(AppStrings.certHint, style: context.body(size: 16)),
@@ -121,14 +121,13 @@ class _Step extends StatelessWidget {
     final year = AnimatedDefaultTextStyle(
       duration: const Duration(milliseconds: 300),
       style: context.display(
-        compact ? 24 : 32,
+        compact ? 19 : 23,
         color: reached ? c.ink : c.soft,
       ),
-      child: Text(step.year),
+      child: Text(step.year ?? AppStrings.now),
     );
-    final now = AppStrings.get('now', 'حتى الآن', 'heute');
     return Padding(
-      padding: EdgeInsets.only(bottom: compact ? 40 : 60),
+      padding: EdgeInsets.only(bottom: compact ? 32 : 44),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -136,7 +135,7 @@ class _Step extends StatelessWidget {
           AnimatedContainer(
             duration: const Duration(milliseconds: 380),
             curve: Curves.easeOutBack,
-            margin: EdgeInsets.only(top: compact ? 6 : 10),
+            margin: EdgeInsets.only(top: compact ? 4 : 5),
             width: 18,
             height: 18,
             transformAlignment: Alignment.center,
@@ -160,14 +159,14 @@ class _Step extends StatelessWidget {
                 Text(
                   step.title.value,
                   style: context.display(
-                    compact ? 21 : 30,
+                    compact ? 18 : 21,
                     weight: FontWeight.w500,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  step.ongoing
-                      ? '${step.place.value} (${step.year} – $now)'
+                  step.ongoing && step.year != null
+                      ? '${step.place.value} (${step.year} – ${AppStrings.untilNow})'
                       : step.place.value,
                   style: context.body(
                     size: 16,
@@ -190,7 +189,7 @@ class _Step extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
                   step.logo!,
-                  height: 84,
+                  height: 64,
                   filterQuality: FilterQuality.medium,
                   excludeFromSemantics: true,
                 ),
@@ -247,8 +246,9 @@ class _DeskState extends State<_Desk> {
         final n = certificates.length;
         final w = math.min(330.0, box.maxWidth * 0.27);
         final step = (box.maxWidth - w) / (n - 1);
+        // The newest certificate lies on top.
         final order = [
-          for (var i = 0; i < n; i++)
+          for (var i = n - 1; i >= 0; i--)
             if (i != _up) i,
           ?_up,
         ];
@@ -261,7 +261,7 @@ class _DeskState extends State<_Desk> {
                 PositionedDirectional(
                   key: ValueKey(i),
                   start: step * i,
-                  top: drop[i],
+                  top: drop[i % drop.length],
                   width: w,
                   child: AnimatedContainer(
                     duration: Duration(milliseconds: context.calm ? 0 : 320),
@@ -271,7 +271,7 @@ class _DeskState extends State<_Desk> {
                         ? (Matrix4.identity()
                             ..translateByDouble(0, -18, 0, 1)
                             ..scaleByDouble(1.06, 1.06, 1, 1))
-                        : Matrix4.rotationZ(tilt[i]),
+                        : Matrix4.rotationZ(tilt[i % tilt.length]),
                     child: _Sheet(
                       certificates[i],
                       onTap: () => _open(i),

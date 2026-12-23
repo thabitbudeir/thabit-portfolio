@@ -15,7 +15,7 @@ class Section extends StatelessWidget {
       color: color,
       padding: EdgeInsets.symmetric(
         horizontal: context.gutter,
-        vertical: context.compact ? 80 : 124,
+        vertical: context.compact ? 68 : 104,
       ),
       child: Center(
         child: ConstrainedBox(
@@ -46,13 +46,13 @@ class SectionTitle extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1000),
+          constraints: const BoxConstraints(maxWidth: 720),
           child: Semantics(
             header: true,
             child: Text(
               title,
               style: context.display(
-                context.fluid(0.052, 34, 80),
+                context.fluid(0.031, 26, 46),
                 color: color,
               ),
             ),

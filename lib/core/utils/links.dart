@@ -8,7 +8,7 @@ import '../theme/ink_theme.dart';
 
 class Links {
   static const email = 'thabitbudeir0@gmail.com';
-  static const linkedin = 'https://www.linkedin.com/in/thabit-budeir-b760b028b';
+  static const linkedin = 'https://www.linkedin.com/in/thabit-budeir-772ba242a';
   static const github = 'https://github.com/thabitbudeir';
   static const behance = 'https://www.behance.net/thabitbudeir1';
   static const phone = '+963954429747';

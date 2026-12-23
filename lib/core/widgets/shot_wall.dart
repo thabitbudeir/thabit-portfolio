@@ -13,6 +13,10 @@ class ShotWall extends StatefulWidget {
   final double progress;
   const ShotWall({super.key, required this.world, required this.progress});
 
+  /// Decoded near the size it is shown at, so every project fits in the cache.
+  static ImageProvider image(String asset) =>
+      ResizeImage(AssetImage(asset), width: 900);
+
   @override
   State<ShotWall> createState() => _ShotWallState();
 }
@@ -44,8 +48,10 @@ class _ShotWallState extends State<ShotWall> {
                     padding: const EdgeInsets.only(bottom: gap),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(14),
-                      child: Image.asset(
-                        shots[(start + i * 2) % shots.length].asset,
+                      child: Image(
+                        image: ShotWall.image(
+                          shots[(start + i * 2) % shots.length].asset,
+                        ),
                         width: columnWidth,
                         fit: BoxFit.fitWidth,
                         filterQuality: FilterQuality.medium,

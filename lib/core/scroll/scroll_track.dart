@@ -2,9 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 
 /// Mouse wheels jump ~100px per notch, which would make scroll-driven scenes
-/// stutter. Large deltas are eased; small ones (trackpads) pass straight through.
+/// stutter. Every notch moves a target, and the page glides toward it, so
+/// repeated notches blend into one movement.
 class SmoothScrollController extends ScrollController {
   @override
   ScrollPosition createScrollPosition(
@@ -27,30 +29,65 @@ class _SmoothScrollPosition extends ScrollPositionWithSingleContext {
     super.oldPosition,
   });
 
-  double? _target;
-
   @override
   void pointerScroll(double delta) {
+    final current = activity;
+    final gliding = current is _Glide;
     final calm = MediaQuery.disableAnimationsOf(context.storageContext);
-    if (delta.abs() < 40 || calm) {
-      _target = null;
+    // Trackpads already send small, smooth steps.
+    if (calm || (!gliding && delta.abs() < 40)) {
       super.pointerScroll(delta);
       return;
     }
-    final from = activity is DrivenScrollActivity && _target != null
-        ? _target!
-        : pixels;
-    final target = math.min(
+    final target = ((gliding ? current.target : pixels) + delta).clamp(
+      minScrollExtent,
       maxScrollExtent,
-      math.max(minScrollExtent, from + delta),
     );
-    if (target == pixels) return;
-    _target = target;
-    animateTo(
-      target,
-      duration: const Duration(milliseconds: 420),
-      curve: Curves.easeOutCubic,
-    );
+    if (gliding) {
+      current.target = target;
+    } else if (target != pixels) {
+      beginActivity(_Glide(this, target, context.vsync));
+    }
+  }
+}
+
+/// Closes a fixed share of the remaining distance per unit of time, whatever
+/// the frame rate.
+class _Glide extends ScrollActivity {
+  final ScrollPositionWithSingleContext _position;
+  double target;
+  late final Ticker _ticker;
+  Duration _last = Duration.zero;
+
+  _Glide(this._position, this.target, TickerProvider vsync) : super(_position) {
+    _ticker = vsync.createTicker(_tick)..start();
+  }
+
+  void _tick(Duration elapsed) {
+    final dt = math.min((elapsed - _last).inMicroseconds / 1e6, 0.05);
+    _last = elapsed;
+    final left = target - _position.pixels;
+    if (left.abs() < 0.5) {
+      _position.setPixels(target);
+      _position.goIdle();
+      return;
+    }
+    _position.setPixels(_position.pixels + left * (1 - math.exp(-dt * 9)));
+  }
+
+  @override
+  bool get shouldIgnorePointer => false;
+
+  @override
+  bool get isScrolling => true;
+
+  @override
+  double get velocity => 0;
+
+  @override
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
   }
 }
 

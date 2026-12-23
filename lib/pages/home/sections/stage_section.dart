@@ -19,7 +19,7 @@ class StageSection extends StatefulWidget {
   const StageSection({super.key, required this.onSeeWork});
 
   /// Scroll distance per chapter, in viewport heights.
-  static const chapter = 1.0;
+  static const chapter = 0.8;
   static const chapters = 4;
 
   /// Offset at which the ink has covered everything.
@@ -153,7 +153,7 @@ class _StageSectionState extends State<StageSection> {
                             AppStrings.workTitle,
                             textAlign: TextAlign.center,
                             style: context.display(
-                              context.fluid(0.075, 42, 116),
+                              context.fluid(0.044, 31, 66),
                               color: Colors.white,
                             ),
                           ),
@@ -203,7 +203,7 @@ class _Hero extends StatelessWidget {
       header: true,
       child: Text(
         AppStrings.heroTitle,
-        style: context.display(context.fluid(0.044, 32, 66)),
+        style: context.display(context.fluid(0.033, 28, 48)),
       ),
     );
     final side = Column(
@@ -271,7 +271,7 @@ class _Chapter extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: context.display(context.fluid(0.062, 38, 98))),
+        Text(title, style: context.display(context.fluid(0.037, 29, 54))),
         SizedBox(height: compact ? 14 : 26),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 500),

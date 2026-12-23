@@ -1,7 +1,8 @@
 import '../../core/localization/localized_string.dart';
 
 class PathStep {
-  final String year;
+  /// Null for something happening now whose start is not stated.
+  final String? year;
   final LocalizedString title;
   final LocalizedString place;
   final LocalizedString body;
@@ -9,7 +10,7 @@ class PathStep {
   final String? logo;
 
   const PathStep({
-    required this.year,
+    this.year,
     required this.title,
     required this.place,
     required this.body,
@@ -74,18 +75,52 @@ const pathSteps = [
   ),
   PathStep(
     year: '2026',
+    logo: 'assets/logos/unrwa.png',
+    title: LocalizedString(
+      en: 'Mobile development with Flutter',
+      ar: 'تطوير تطبيقات الموبايل باستخدام Flutter',
+      de: 'Mobile Entwicklung mit Flutter',
+    ),
+    place: LocalizedString(
+      en: 'UNRWA, Damascus Training Center',
+      ar: 'الأونروا، معهد تدريب دمشق',
+    ),
+    body: LocalizedString(
+      en: 'A 100-hour course, completed in September with an Excellent grade.',
+      ar: 'دورة من 100 ساعة، أنهيتها في أيلول بتقدير ممتاز.',
+      de: 'Ein Kurs über 100 Stunden, im September mit der Note „Excellent“ abgeschlossen.',
+    ),
+  ),
+  PathStep(
+    ongoing: true,
+    title: LocalizedString(
+      en: 'Working at GAPAR',
+      ar: 'أعمل في الهيئة العامة',
+      de: 'Tätig bei GAPAR',
+    ),
+    place: LocalizedString(
+      en: 'General Authority for Palestinian Arab Refugees',
+      ar: 'الهيئة العامة للاجئين الفلسطينيين العرب (GAPAR)',
+    ),
+    body: LocalizedString(
+      en: 'My current job.',
+      ar: 'عملي الحالي.',
+      de: 'Meine aktuelle Stelle.',
+    ),
+  ),
+  PathStep(
     ongoing: true,
     logo: 'assets/logos/unrwa.png',
     title: LocalizedString(
-      en: 'Flutter developer trainee',
-      ar: 'متدرّب مطوّر Flutter',
-      de: 'Flutter-Entwickler in Ausbildung',
+      en: 'English course, level B2',
+      ar: 'دورة لغة إنكليزية، مستوى B2',
+      de: 'Englischkurs, Niveau B2',
     ),
     place: LocalizedString(en: 'UNRWA', ar: 'الأونروا'),
     body: LocalizedString(
-      en: 'Hands-on Flutter training, working toward the completion certificate.',
-      ar: 'تدريب عملي على Flutter، وأعمل على إتمامه والحصول على شهادته.',
-      de: 'Praktisches Flutter-Training mit dem Ziel des Abschlusszertifikats.',
+      en: 'In training now.',
+      ar: 'متدرّب حالياً.',
+      de: 'Läuft derzeit.',
     ),
   ),
 ];

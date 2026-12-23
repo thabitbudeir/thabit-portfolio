@@ -75,14 +75,14 @@ class AboutSection extends StatelessWidget {
                 semanticsLabel: AppStrings.aboutStatement,
                 style: context
                     .display(
-                      context.fluid(0.036, 25, 54),
+                      context.fluid(0.022, 19, 32),
                       weight: FontWeight.w400,
                     )
                     .copyWith(height: AppStrings.isRTL ? 1.7 : 1.34),
               );
             },
           ),
-          SizedBox(height: context.compact ? 48 : 96),
+          SizedBox(height: context.compact ? 40 : 64),
           if (context.compact)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

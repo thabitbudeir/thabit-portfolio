@@ -76,7 +76,7 @@ class _CaseStudyPageState extends State<CaseStudyPage> {
         Text(
           p.name.value,
           style: context.display(
-            context.fluid(0.1, 54, 168),
+            context.fluid(0.055, 37, 82),
             color: w.text,
             weight: FontWeight.w600,
           ),
@@ -230,7 +230,7 @@ class _CaseStudyPageState extends State<CaseStudyPage> {
                                   child: Text(
                                     f,
                                     style: context.display(
-                                      context.fluid(0.034, 23, 50),
+                                      context.fluid(0.021, 18, 30),
                                       color: w.text,
                                       weight: FontWeight.w400,
                                     ),
@@ -256,7 +256,7 @@ class _CaseStudyPageState extends State<CaseStudyPage> {
                           child: Text(
                             AppStrings.screens,
                             style: context.display(
-                              context.fluid(0.052, 34, 80),
+                              context.fluid(0.031, 26, 46),
                             ),
                           ),
                         ),
@@ -355,7 +355,7 @@ class _Block extends StatelessWidget {
                   )
                 : context
                       .display(
-                        context.fluid(0.022, 20, 31),
+                        context.fluid(0.015, 17, 21),
                         weight: FontWeight.w400,
                       )
                       .copyWith(height: AppStrings.isRTL ? 1.75 : 1.45),
@@ -472,7 +472,7 @@ class _NextProject extends StatelessWidget {
               child: Text(
                 project.name.value,
                 style: context.display(
-                  context.fluid(0.1, 52, 160),
+                  context.fluid(0.05, 34, 76),
                   color: w.text,
                   weight: FontWeight.w600,
                 ),

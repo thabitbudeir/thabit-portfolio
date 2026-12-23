@@ -17,6 +17,19 @@ class Certificate {
 /// Titles, issuers and dates are copied from the certificates themselves.
 const certificates = [
   Certificate(
+    title: LocalizedString(
+      en: 'Mobile Development Flutter',
+      ar: 'تطوير تطبيقات الموبايل باستخدام Flutter',
+    ),
+    organization: LocalizedString(en: 'UNRWA', ar: 'الأونروا'),
+    detail: LocalizedString(
+      en: '100 hours, graded Excellent, 15 September 2026',
+      ar: '100 ساعة، بتقدير ممتاز، 15 أيلول 2026',
+      de: '100 Stunden, Note „Excellent“, 15. September 2026',
+    ),
+    imageUrl: 'assets/shots/cert_flutter.webp',
+  ),
+  Certificate(
     title: LocalizedString(en: 'Claude 101', ar: 'Claude 101'),
     organization: LocalizedString(en: 'Anthropic', ar: 'Anthropic'),
     detail: LocalizedString(

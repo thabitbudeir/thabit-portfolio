@@ -52,7 +52,7 @@ class Dock extends StatelessWidget {
                   duration: const Duration(milliseconds: 160),
                   width: 44,
                   height: 44,
-                  padding: const EdgeInsets.all(11),
+                  padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: active ? const Color(0xFF5A53E8) : InkColors.flood,
