@@ -97,9 +97,9 @@ const pathSteps = [
     ongoing: true,
     logo: 'assets/logos/gapar.png',
     title: LocalizedString(
-      en: 'Working at GAPAR',
-      ar: 'أعمل في الهيئة العامة',
-      de: 'Tätig bei GAPAR',
+      en: 'Software developer and AI specialist',
+      ar: 'مطوّر برمجيات ومختص ذكاء اصطناعي',
+      de: 'Softwareentwicklung und KI',
     ),
     place: LocalizedString(
       en: 'General Authority for Palestinian Arab Refugees',
