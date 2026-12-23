@@ -16,8 +16,8 @@ class Links {
 
   /// Resolved against the page, so it works under any base href.
   static String get cv => kIsWeb
-      ? Uri.base.resolve('assets/assets/Thabit_Budeir_CV.pdf').toString()
-      : '${site}assets/assets/Thabit_Budeir_CV.pdf';
+      ? Uri.base.resolve('assets/assets/Thabit_Budeir_CV_EN.pdf').toString()
+      : '${site}assets/assets/Thabit_Budeir_CV_EN.pdf';
 
   static Future<void> open(BuildContext context, String url) async {
     var ok = false;

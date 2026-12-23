@@ -31,6 +31,8 @@ flutter:
     - assets/logos/unrwa.png
     - assets/logos/gapar.png
     - assets/logos/hussainiyah_committee.png
+    - assets/Thabit_Budeir_CV_EN.pdf
+    # The old address, kept so links already shared open the current CV.
     - assets/Thabit_Budeir_CV.pdf
 
   shaders:
