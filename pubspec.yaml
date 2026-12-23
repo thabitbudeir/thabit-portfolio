@@ -29,6 +29,8 @@ flutter:
     - assets/shots/
     - assets/logos/sham_university.png
     - assets/logos/unrwa.png
+    - assets/logos/gapar.png
+    - assets/logos/hussainiyah_committee.png
     - assets/Thabit_Budeir_CV.pdf
 
   shaders:

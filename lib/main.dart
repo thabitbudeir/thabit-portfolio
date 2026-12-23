@@ -14,6 +14,8 @@ import 'services/visitor_counter_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Room for the screens of all projects, so none is decoded twice.
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 160 << 20;
   final prefs = await SharedPreferences.getInstance();
   final lang = prefs.getString('lang');
   AppStrings.setLanguage(

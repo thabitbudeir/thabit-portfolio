@@ -7,6 +7,7 @@ import '../../../core/scroll/scroll_track.dart';
 import '../../../core/theme/ink_theme.dart';
 import '../../../core/utils/links.dart';
 import '../../../core/widgets/ink_button.dart';
+import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/shot_wall.dart';
 import '../../../data/models/project.dart';
 import '../../../data/project_worlds.dart';
@@ -15,12 +16,15 @@ import '../../case_study/case_study_page.dart';
 /// Every project fills the screen in its own colours. The next one slides over
 /// the last like a sheet on a pile.
 class WorkSection extends StatelessWidget {
-  const WorkSection({super.key});
+  /// Scrolls the page to an offset.
+  final ValueChanged<double> onJump;
+  const WorkSection({super.key, required this.onJump});
 
   static const _hold = 1.25;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext section) {
+    final context = section;
     final projects = ProjectData.projects;
     final vh = context.vh;
     final per = vh * _hold;
@@ -65,12 +69,100 @@ class WorkSection extends StatelessWidget {
                     ),
                   ),
                 ),
+              Align(
+                alignment: Alignment.topCenter,
+                child: _ProjectIndex(
+                  current: slide > 0.5 && hasNext ? i + 1 : i,
+                  onPick: (n) {
+                    final top = contentTopOf(section);
+                    if (top != null) onJump(top + n * per);
+                  },
+                ),
+              ),
             ],
           ),
         );
       },
     );
   }
+}
+
+/// Which project is on screen, and a way straight to any other.
+class _ProjectIndex extends StatelessWidget {
+  final int current;
+  final ValueChanged<int> onPick;
+  const _ProjectIndex({required this.current, required this.onPick});
+
+  @override
+  Widget build(BuildContext context) {
+    final named = context.vw >= 1180;
+    return SafeArea(
+      minimum: const EdgeInsets.fromLTRB(10, 12, 10, 0),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: InkColors.dock.withValues(alpha: 0.92),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (n, p) in ProjectData.projects.indexed)
+                  Pressable(
+                    label: p.name.value,
+                    selected: n == current,
+                    focusColor: Colors.white,
+                    onTap: () => onPick(n),
+                    builder: (context, active, _) => named
+                        ? _name(context, p, n == current, active)
+                        : _tick(n == current, active),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _name(BuildContext context, Project p, bool on, bool active) =>
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+        child: Text(
+          p.name.value,
+          style: context
+              .body(
+                size: 14,
+                height: 1.4,
+                weight: FontWeight.w400,
+                color: Colors.white.withValues(alpha: on || active ? 1 : 0.66),
+              )
+              .copyWith(
+                decoration: on ? TextDecoration.underline : null,
+                decorationColor: Colors.white,
+                decorationThickness: 1.4,
+              ),
+        ),
+      );
+
+  Widget _tick(bool on, bool active) => SizedBox(
+    width: 34,
+    height: 34,
+    child: Center(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 220),
+        width: on ? 22 : 9,
+        height: 5,
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: on || active ? 1 : 0.5),
+          borderRadius: BorderRadius.circular(3),
+        ),
+      ),
+    ),
+  );
 }
 
 class _Panel extends StatelessWidget {
@@ -120,7 +212,7 @@ class _Panel extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsetsDirectional.fromSTEB(
                       context.gutter,
-                      40,
+                      68,
                       24,
                       96,
                     ),

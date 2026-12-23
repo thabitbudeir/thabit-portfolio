@@ -58,7 +58,7 @@ class _HomePageState extends State<HomePage>
       for (final shot in ProjectWorld.of(p).shots) {
         if (!mounted) return;
         await precacheImage(
-          ShotWall.image(shot.asset),
+          ShotWall.image(context, shot.asset),
           context,
           onError: (_, _) {},
         );
@@ -216,7 +216,7 @@ class _HomePageState extends State<HomePage>
     final paper = context.ink.paper;
     final sections = [
       StageSection(onSeeWork: () => _go(0)),
-      WorkSection(key: _keys[0]),
+      WorkSection(key: _keys[0], onJump: _to),
       EngineSection(key: _keys[1]),
       AboutSection(key: _keys[2]),
       SkillsSection(key: _keys[3]),

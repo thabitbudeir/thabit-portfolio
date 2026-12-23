@@ -58,14 +58,16 @@ const pathSteps = [
   PathStep(
     year: '2025',
     ongoing: true,
+    logo: 'assets/logos/hussainiyah_committee.png',
     title: LocalizedString(
       en: 'Volunteer developer',
       ar: 'مطوّر متطوّع',
       de: 'Ehrenamtlicher Entwickler',
     ),
     place: LocalizedString(
-      en: 'Local Development Committee',
-      ar: 'لجنة التنمية المحلية',
+      en: 'Community Development Committee, Al-Husseiniyah camp',
+      ar: 'لجنة التنمية المجتمعية، مخيم الحسينية',
+      de: 'Komitee für Gemeindeentwicklung, Lager Al-Husseiniyah',
     ),
     body: LocalizedString(
       en: 'Building a population statistics platform and mobile apps, and checking the data that goes into them.',
@@ -93,6 +95,7 @@ const pathSteps = [
   ),
   PathStep(
     ongoing: true,
+    logo: 'assets/logos/gapar.png',
     title: LocalizedString(
       en: 'Working at GAPAR',
       ar: 'أعمل في الهيئة العامة',
@@ -103,9 +106,9 @@ const pathSteps = [
       ar: 'الهيئة العامة للاجئين الفلسطينيين العرب (GAPAR)',
     ),
     body: LocalizedString(
-      en: 'My current job.',
-      ar: 'عملي الحالي.',
-      de: 'Meine aktuelle Stelle.',
+      en: 'My current job, in the digital transformation work. I am fully responsible for four live platforms, from idea to launch and upkeep: Relief Campaigns, Athar, the Archive and the Proposals Portal.',
+      ar: 'عملي الحالي ضمن التحول الرقمي. أنا المسؤول بالكامل عن أربع منصات عاملة، من الفكرة إلى الإطلاق والمتابعة: الحملات وأثر والأرشيف وبوابة المقترحات.',
+      de: 'Meine aktuelle Stelle in der digitalen Transformation. Ich verantworte vier aktive Plattformen, von der Idee bis zum Betrieb: Kampagnen, Athar, das Archiv und das Projektportal.',
     ),
   ),
   PathStep(

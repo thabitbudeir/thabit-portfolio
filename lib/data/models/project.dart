@@ -12,7 +12,7 @@ class Project {
   final LocalizedString? architectureDesc;
   final LocalizedString keyFeatures;
   final LocalizedString challenges;
-  final LocalizedString learnings;
+  final LocalizedString? learnings;
   final LocalizedString? security;
   final LocalizedString? performance;
   final LocalizedString? aiIntegration;
@@ -31,7 +31,7 @@ class Project {
     this.architectureDesc,
     required this.keyFeatures,
     required this.challenges,
-    required this.learnings,
+    this.learnings,
     this.security,
     this.performance,
     this.aiIntegration,
@@ -42,6 +42,208 @@ class Project {
 
 class ProjectData {
   static final List<Project> projects = [
+    Project(
+      id: 'campaigns',
+      name: const LocalizedString(
+        en: 'Relief Campaigns',
+        ar: 'منصة الحملات',
+        de: 'Kampagnen',
+      ),
+      description: const LocalizedString(
+        en: 'Registration and aid distribution for every camp and community in Syria',
+        ar: 'تسجيل المستفيدين وتوزيع المساعدات لجميع مخيمات وتجمعات سوريا',
+        de: 'Registrierung und Hilfsverteilung für alle Lager und Gemeinden in Syrien',
+      ),
+      longDescription: const LocalizedString(
+        en: 'The system GAPAR uses to register Palestinian refugee families and run its aid campaigns. Ten staff registered about 80,000 people with it, and 5,000 beneficiaries have been served through its campaigns.',
+        ar: 'النظام الذي تستخدمه الهيئة لتسجيل عائلات اللاجئين الفلسطينيين وإدارة حملات المساعدة. سجّل عشرة موظفين عبره نحو 80 ألف شخص، ووُزّعت المساعدات من خلاله على 5,000 مستفيد.',
+        de: 'Das System, mit dem GAPAR palästinensische Flüchtlingsfamilien registriert und Hilfskampagnen steuert. Zehn Mitarbeitende haben damit rund 80.000 Menschen erfasst, 5.000 wurden über Kampagnen versorgt.',
+      ),
+      technologies: 'PHP · MySQL · Twig · Bootstrap RTL · PWA',
+      role: const LocalizedString(
+        en: 'Fully responsible: idea, design, build, launch, then fixes and changes',
+        ar: 'مسؤول عنها بالكامل: من الفكرة والتصميم والبناء إلى الإطلاق ثم المعالجة والتعديل',
+        de: 'Voll verantwortlich: Idee, Design, Umsetzung, Start, danach Korrekturen und Änderungen',
+      ),
+      problem: const LocalizedString(
+        en: 'Families live across many camps and communities, and a small team has to register them all and know who has already received aid.',
+        ar: 'العائلات موزّعة على مخيمات وتجمعات كثيرة، وعلى فريق صغير أن يسجّلها كلها ويعرف من استلم المساعدة ومن لم يستلمها.',
+        de: 'Die Familien leben in vielen Lagern und Gemeinden. Ein kleines Team muss alle erfassen und wissen, wer schon Hilfe erhalten hat.',
+      ),
+      solution: const LocalizedString(
+        en: 'One registry for people and families, open to a public registration portal and reviewed by staff. Campaigns pick their beneficiaries from it, and every handover is recorded.',
+        ar: 'سجل واحد للأفراد والعائلات، تصله الطلبات من بوابة تسجيل عامة ويراجعها الموظفون. تختار الحملات مستفيديها منه، ويُسجَّل كل استلام.',
+        de: 'Ein Register für Personen und Familien, gespeist aus einem öffentlichen Portal und vom Team geprüft. Kampagnen wählen daraus ihre Begünstigten, jede Übergabe wird festgehalten.',
+      ),
+      architectureDesc: const LocalizedString(
+        en: 'Server-rendered PHP with Twig templates over MySQL. Each branch works in its own scope, and the central office sees them together.',
+        ar: 'تطبيق PHP بقوالب Twig فوق قاعدة MySQL. يعمل كل فرع ضمن نطاقه، وترى الإدارة العامة الفروع مجتمعة.',
+        de: 'Serverseitiges PHP mit Twig-Vorlagen auf MySQL. Jede Filiale arbeitet in ihrem Bereich, die Zentrale sieht alle zusammen.',
+      ),
+      keyFeatures: const LocalizedString(
+        en: '• Records for people and whole families\n• Campaigns with chosen beneficiaries and materials\n• Distribution batches and recorded handovers\n• Public registration portal with staff approval\n• Branches with their own scope\n• Field audit of records\n• Excel import and data export',
+        ar: '• سجلات للأفراد والعائلات كاملة\n• حملات بمستفيدين ومواد محددة\n• دفعات توزيع وتسجيل للاستلام\n• بوابة تسجيل عامة بموافقة الموظفين\n• فروع لكل منها نطاقه\n• تدقيق ميداني للسجلات\n• استيراد من Excel وتصدير للبيانات',
+        de: '• Datensätze für Personen und ganze Familien\n• Kampagnen mit gewählten Begünstigten und Gütern\n• Verteilungsrunden und erfasste Übergaben\n• Öffentliches Registrierungsportal mit Freigabe\n• Filialen mit eigenem Bereich\n• Prüfung der Daten vor Ort\n• Excel-Import und Datenexport',
+      ),
+      challenges: const LocalizedString(
+        en: 'Ten people registering about 80,000 others: every form and search had to stay quick.',
+        ar: 'عشرة موظفين يسجّلون نحو 80 ألف شخص، فكان لا بد أن تبقى كل استمارة وكل عملية بحث سريعة.',
+        de: 'Zehn Menschen erfassen rund 80.000 andere: Jedes Formular und jede Suche musste schnell bleiben.',
+      ),
+    ),
+    Project(
+      id: 'athar',
+      name: const LocalizedString(en: 'Athar', ar: 'أثر', de: 'Athar'),
+      description: const LocalizedString(
+        en: 'The authority\'s complete internal platform',
+        ar: 'منصة الهيئة الداخلية الكاملة',
+        de: 'Die vollständige interne Plattform der Behörde',
+      ),
+      longDescription: const LocalizedString(
+        en: 'Athar means trace. It is GAPAR\'s complete internal platform: people, structure, leave, training, documents and warehouses in one place, with a record of every change.',
+        ar: 'نظام ERP يجمع عمل الهيئة: الموظفون والهيكل التنظيمي والإجازات والتدريب والمستندات والمستودعات في مكان واحد، ولكل تغيير أثر محفوظ.',
+        de: 'Athar bedeutet Spur. Die vollständige interne Plattform von GAPAR: Personal, Struktur, Urlaub, Schulung, Dokumente und Lager an einem Ort, und jede Änderung bleibt nachvollziehbar.',
+      ),
+      technologies: 'PHP · MySQL · JavaScript · PWA',
+      role: const LocalizedString(
+        en: 'Fully responsible: idea, design, build, launch, then fixes and changes',
+        ar: 'مسؤول عنها بالكامل: من الفكرة والتصميم والبناء إلى الإطلاق ثم المعالجة والتعديل',
+        de: 'Voll verantwortlich: Idee, Design, Umsetzung, Start, danach Korrekturen und Änderungen',
+      ),
+      problem: const LocalizedString(
+        en: 'Staff files, leave, training and equipment each need their own records, and those records depend on one another.',
+        ar: 'ملفات الموظفين والإجازات والتدريب والعهد يحتاج كل منها إلى سجلاته، وهذه السجلات مرتبطة ببعضها.',
+        de: 'Personalakten, Urlaub, Schulungen und Ausstattung brauchen eigene Daten, die voneinander abhängen.',
+      ),
+      solution: const LocalizedString(
+        en: 'A single system built around the employee file. Leave, courses, decisions and equipment all link back to it.',
+        ar: 'نظام واحد محوره ملف الموظف، ترتبط به الإجازات والدورات والقرارات والعهد.',
+        de: 'Ein System rund um die Personalakte. Urlaub, Kurse, Beschlüsse und Ausstattung sind mit ihr verknüpft.',
+      ),
+      architectureDesc: const LocalizedString(
+        en: 'A PHP application with its own API over MySQL, and an interface that installs like an app.',
+        ar: 'تطبيق PHP بواجهة برمجية خاصة فوق قاعدة MySQL، وواجهة يمكن تثبيتها كتطبيق.',
+        de: 'Eine PHP-Anwendung mit eigener API auf MySQL und einer Oberfläche, die sich wie eine App installieren lässt.',
+      ),
+      keyFeatures: const LocalizedString(
+        en: '• Employee files and career history\n• Organisation structure\n• Leave, balances and absences\n• Training courses and certificates\n• Documents and decisions\n• Warehouses, stock and equipment in use\n• Reports, print and export',
+        ar: '• ملفات الموظفين ومسارهم المهني\n• الهيكل التنظيمي\n• الإجازات والأرصدة والغياب\n• الدورات التدريبية والشهادات\n• المستندات والقرارات\n• المستودعات والمخزون والعهد\n• التقارير والطباعة والتصدير',
+        de: '• Personalakten und Laufbahn\n• Organisationsstruktur\n• Urlaub, Salden und Abwesenheiten\n• Schulungen und Zertifikate\n• Dokumente und Beschlüsse\n• Lager, Bestand und ausgegebene Ausstattung\n• Berichte, Druck und Export',
+      ),
+      challenges: const LocalizedString(
+        en: 'Thirteen sections had to feel like one system, with each person seeing only what concerns them.',
+        ar: 'ثلاثة عشر قسماً يجب أن تبدو نظاماً واحداً، مع بقاء كل شخص ضمن ما يخصّه.',
+        de: 'Dreizehn Bereiche sollten sich wie ein System anfühlen, und jede Person sieht nur, was sie betrifft.',
+      ),
+      security: const LocalizedString(
+        en: 'Permissions are set by operation, field and scope, and every operation goes into an audit log.',
+        ar: 'تُحدَّد الصلاحيات حسب العملية والحقل والنطاق، وتُحفظ كل عملية في سجل تدقيق.',
+        de: 'Rechte gelten je Vorgang, Feld und Bereich, und jeder Vorgang landet im Prüfprotokoll.',
+      ),
+    ),
+    Project(
+      id: 'archive',
+      name: const LocalizedString(
+        en: 'The Archive',
+        ar: 'الأرشيف',
+        de: 'Das Archiv',
+      ),
+      description: const LocalizedString(
+        en: 'Every official decision written, documented and easy to find',
+        ar: 'كل قرار رسمي مكتوب وموثّق ويسهل الوصول إليه',
+        de: 'Jeder amtliche Beschluss verfasst, dokumentiert und auffindbar',
+      ),
+      longDescription: const LocalizedString(
+        en: 'GAPAR\'s workspace for decisions and official letters, from writing to print to archive. It holds 140 archived and documented decisions and serves more than 100 users.',
+        ar: 'مساحة عمل الهيئة للقرارات والكتب الرسمية، من الكتابة إلى الطباعة إلى الأرشفة. تضم 140 قراراً مؤرشفاً وموثّقاً، ويستخدمها أكثر من 100 مستخدم.',
+        de: 'Der Arbeitsplatz von GAPAR für Beschlüsse und amtliche Schreiben, vom Verfassen über den Druck bis zur Ablage. 140 Beschlüsse sind archiviert und dokumentiert, über 100 Personen nutzen ihn.',
+      ),
+      technologies: 'React · TypeScript · PHP · MySQL',
+      role: const LocalizedString(
+        en: 'Fully responsible: idea, design, build, launch, then fixes and changes',
+        ar: 'مسؤول عنها بالكامل: من الفكرة والتصميم والبناء إلى الإطلاق ثم المعالجة والتعديل',
+        de: 'Voll verantwortlich: Idee, Design, Umsetzung, Start, danach Korrekturen und Änderungen',
+      ),
+      problem: const LocalizedString(
+        en: 'Official decisions have to look the same, carry the right signatures and still be easy to find long after they are issued.',
+        ar: 'يجب أن تصدر القرارات الرسمية بشكل موحّد وبالتواقيع الصحيحة، وأن يبقى الوصول إليها سهلاً بعد صدورها بزمن.',
+        de: 'Amtliche Beschlüsse müssen einheitlich aussehen, richtig unterzeichnet sein und auch lange danach auffindbar bleiben.',
+      ),
+      solution: const LocalizedString(
+        en: 'Staff write inside the official template and see the printed page as they type. The document is then numbered, checked and filed in the same place.',
+        ar: 'يكتب الموظف داخل القالب الرسمي ويرى الورقة المطبوعة أثناء الكتابة، ثم تُرقَّم الوثيقة وتُوثَّق وتُحفظ في المكان نفسه.',
+        de: 'Geschrieben wird direkt in der amtlichen Vorlage mit Live-Ansicht der Druckseite. Danach wird das Dokument nummeriert, geprüft und am selben Ort abgelegt.',
+      ),
+      architectureDesc: const LocalizedString(
+        en: 'A React and TypeScript interface over a PHP API and a MySQL database.',
+        ar: 'واجهة React وTypeScript فوق واجهة برمجية PHP وقاعدة بيانات MySQL.',
+        de: 'Eine Oberfläche in React und TypeScript auf einer PHP-API mit MySQL.',
+      ),
+      keyFeatures: const LocalizedString(
+        en: '• Official template with live page preview\n• Search by name, number, year and type\n• Incoming, outgoing and administrative documents\n• Signatures and print-ready pages\n• Branches with separate archives\n• Notifications and support requests',
+        ar: '• قالب رسمي مع معاينة حية للصفحة\n• بحث بالاسم والرقم والسنة والنوع\n• وارد وصادر وأوامر إدارية\n• تواقيع وصفحات جاهزة للطباعة\n• فروع بأرشيفات مستقلة\n• إشعارات وطلبات دعم',
+        de: '• Amtliche Vorlage mit Live-Vorschau\n• Suche nach Name, Nummer, Jahr und Art\n• Eingang, Ausgang und Verwaltungsanordnungen\n• Unterschriften und druckfertige Seiten\n• Filialen mit getrennten Archiven\n• Benachrichtigungen und Support-Anfragen',
+      ),
+      challenges: const LocalizedString(
+        en: 'What appears on screen had to match the printed official page.',
+        ar: 'كان يجب أن يطابق ما يظهر على الشاشة الورقةَ الرسمية المطبوعة.',
+        de: 'Die Bildschirmansicht musste der gedruckten amtlichen Seite entsprechen.',
+      ),
+      security: const LocalizedString(
+        en: 'Access follows the person\'s role and the document itself, and an audit log keeps every action.',
+        ar: 'يعتمد الوصول على دور المستخدم وعلى الوثيقة نفسها، ويحفظ سجل التدقيق كل إجراء.',
+        de: 'Der Zugriff richtet sich nach Rolle und Dokument, ein Prüfprotokoll hält jede Aktion fest.',
+      ),
+    ),
+    Project(
+      id: 'proposals',
+      name: const LocalizedString(
+        en: 'Proposals Portal',
+        ar: 'بوابة المقترحات',
+        de: 'Projektportal',
+      ),
+      description: const LocalizedString(
+        en: 'The authority\'s official platform for projects',
+        ar: 'المنصة المعتمدة للمشاريع في الهيئة',
+        de: 'Die offizielle Projektplattform der Behörde',
+      ),
+      longDescription: const LocalizedString(
+        en: 'Anyone can propose a development project, and GAPAR reviews it, approves it and shows what was completed. It is the platform the authority has adopted for its projects.',
+        ar: 'يقدّم أي شخص مقترح مشروع تنموي، فتراجعه الهيئة وتعتمده وتعرض ما أُنجز منه. وهي المنصة المعتمدة للمشاريع في الهيئة.',
+        de: 'Alle können ein Entwicklungsprojekt vorschlagen. GAPAR prüft es, gibt es frei und zeigt, was fertig wurde. Die Behörde nutzt das Portal offiziell für ihre Projekte.',
+      ),
+      technologies: 'PHP · MySQL · Bootstrap RTL',
+      role: const LocalizedString(
+        en: 'Fully responsible: idea, design, build, launch, then fixes and changes',
+        ar: 'مسؤول عنها بالكامل: من الفكرة والتصميم والبناء إلى الإطلاق ثم المعالجة والتعديل',
+        de: 'Voll verantwortlich: Idee, Design, Umsetzung, Start, danach Korrekturen und Änderungen',
+      ),
+      problem: const LocalizedString(
+        en: 'Project ideas and requests to hold activities need one clear way in, and applicants need to know what happened to them.',
+        ar: 'تحتاج أفكار المشاريع وطلبات الأنشطة إلى مدخل واحد واضح، ويحتاج أصحابها إلى معرفة مصيرها.',
+        de: 'Projektideen und Anträge für Aktivitäten brauchen einen klaren Eingang, und Antragstellende wollen den Stand kennen.',
+      ),
+      solution: const LocalizedString(
+        en: 'A public directory of approved projects with a submission form, and a review dashboard behind it. Activity requests have their own page with a follow-up number.',
+        ar: 'دليل عام للمشاريع المعتمدة مع استمارة تقديم، وخلفه لوحة مراجعة. ولطلبات الأنشطة صفحة مستقلة برقم متابعة.',
+        de: 'Ein öffentliches Verzeichnis freigegebener Projekte mit Antragsformular, dahinter ein Prüf-Dashboard. Aktivitäten haben eine eigene Seite mit Vorgangsnummer.',
+      ),
+      architectureDesc: const LocalizedString(
+        en: 'A PHP application over MySQL. The form is built from fields the staff can edit, so it changes without new code.',
+        ar: 'تطبيق PHP فوق MySQL. تُبنى الاستمارة من حقول يعدّلها الموظفون، فتتغير دون كود جديد.',
+        de: 'Eine PHP-Anwendung auf MySQL. Das Formular besteht aus Feldern, die das Team selbst ändert, ohne neuen Code.',
+      ),
+      keyFeatures: const LocalizedString(
+        en: '• Public project directory with filters\n• Submission form the staff can edit\n• Review, approval and completion\n• Activity requests with follow-up\n• Partners and completed projects\n• Arabic, English and Turkish content',
+        ar: '• دليل عام للمشاريع مع تصفية\n• استمارة تقديم يعدّلها الموظفون\n• مراجعة واعتماد وإنجاز\n• طلبات أنشطة مع متابعة\n• شركاء ومشاريع منجزة\n• محتوى بالعربية والإنكليزية والتركية',
+        de: '• Öffentliches Projektverzeichnis mit Filtern\n• Vom Team anpassbares Formular\n• Prüfung, Freigabe und Abschluss\n• Aktivitätsanträge mit Nachverfolgung\n• Partner und abgeschlossene Projekte\n• Inhalte auf Arabisch, Englisch und Türkisch',
+      ),
+      challenges: const LocalizedString(
+        en: 'Submissions arrive in one language and are read in three, so translations can be reviewed by a person before they are used.',
+        ar: 'تصل المقترحات بلغة وتُقرأ بثلاث، لذلك يمكن مراجعة الترجمات بشرياً قبل اعتمادها.',
+        de: 'Anträge kommen in einer Sprache und werden in dreien gelesen, daher kann ein Mensch die Übersetzungen vorher prüfen.',
+      ),
+    ),
     Project(
       id: 'aurix',
       name: const LocalizedString(en: 'AURIX', ar: 'أوريكس'),

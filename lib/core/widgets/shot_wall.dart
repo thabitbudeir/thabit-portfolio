@@ -14,8 +14,8 @@ class ShotWall extends StatefulWidget {
   const ShotWall({super.key, required this.world, required this.progress});
 
   /// Decoded near the size it is shown at, so every project fits in the cache.
-  static ImageProvider image(String asset) =>
-      ResizeImage(AssetImage(asset), width: 900);
+  static ImageProvider image(BuildContext context, String asset) =>
+      ResizeImage(AssetImage(asset), width: context.compact ? 640 : 900);
 
   @override
   State<ShotWall> createState() => _ShotWallState();
@@ -50,6 +50,7 @@ class _ShotWallState extends State<ShotWall> {
                       borderRadius: BorderRadius.circular(14),
                       child: Image(
                         image: ShotWall.image(
+                          context,
                           shots[(start + i * 2) % shots.length].asset,
                         ),
                         width: columnWidth,

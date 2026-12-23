@@ -37,7 +37,7 @@ class _Summary extends StatelessWidget {
       (AppStrings.nowOpen, AppStrings.nowOpenV),
       (
         AppStrings.sumStack,
-        'Flutter, Dart, GetX, Laravel, Firebase, PostgreSQL, Figma',
+        'Flutter, Dart, GetX, Laravel, PHP, MySQL, PostgreSQL, Firebase, Figma',
       ),
       (
         AppStrings.sumFlagship,
@@ -50,9 +50,9 @@ class _Summary extends StatelessWidget {
       (
         AppStrings.sumNow,
         AppStrings.get(
-          'Working at GAPAR, B2 English course at UNRWA, volunteer developer at the Local Development Committee',
-          'أعمل في الهيئة العامة للاجئين الفلسطينيين العرب، وأتدرّب على الإنكليزية مستوى B2 في الأونروا، ومطوّر متطوّع في لجنة التنمية المحلية',
-          'Tätig bei GAPAR, Englischkurs B2 bei UNRWA, ehrenamtlicher Entwickler im Local Development Committee',
+          'In charge of four live platforms at GAPAR, B2 English course at UNRWA, volunteer developer at the Community Development Committee in Al-Husseiniyah camp',
+          'مسؤول عن أربع منصات عاملة في الهيئة العامة للاجئين الفلسطينيين العرب، وأتدرّب على الإنكليزية مستوى B2 في الأونروا، ومطوّر متطوّع في لجنة التنمية المجتمعية في مخيم الحسينية',
+          'Verantwortlich für vier Plattformen bei GAPAR, Englischkurs B2 bei UNRWA, ehrenamtlicher Entwickler im Komitee für Gemeindeentwicklung in Al-Husseiniyah',
         ),
       ),
       (

@@ -182,14 +182,14 @@ class _Step extends StatelessWidget {
               ],
             ),
           ),
-          if (!compact && step.logo != null)
+          if (step.logo != null)
             Padding(
-              padding: const EdgeInsetsDirectional.only(start: 32),
+              padding: EdgeInsetsDirectional.only(start: compact ? 14 : 32),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.asset(
                   step.logo!,
-                  height: 64,
+                  height: compact ? 42 : 64,
                   filterQuality: FilterQuality.medium,
                   excludeFromSemantics: true,
                 ),

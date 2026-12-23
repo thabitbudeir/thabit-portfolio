@@ -65,7 +65,7 @@ class _CaseStudyPageState extends State<CaseStudyPage> {
       if (p.security != null) (AppStrings.security, p.security!.value),
       if (p.performance != null) (AppStrings.performance, p.performance!.value),
       (AppStrings.challenge, p.challenges.value),
-      (AppStrings.learned, p.learnings.value),
+      if (p.learnings != null) (AppStrings.learned, p.learnings!.value),
     ];
 
     final head = Column(
@@ -260,6 +260,14 @@ class _CaseStudyPageState extends State<CaseStudyPage> {
                             ),
                           ),
                         ),
+                        if (w.demoData)
+                          Padding(
+                            padding: pad.copyWith(top: 10),
+                            child: Text(
+                              AppStrings.demoData,
+                              style: context.body(size: 16),
+                            ),
+                          ),
                         SizedBox(height: compact ? 24 : 48),
                         Padding(
                           padding: pad,

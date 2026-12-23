@@ -95,9 +95,9 @@ class AppStrings {
     'OCR und Sprachverarbeitung lesen die Dokumente. Entscheidungsalgorithmen wägen ab und begründen das Ergebnis.',
   );
   static String get workTitle => get(
-    'Five projects, five different worlds.',
-    'خمسة مشاريع، ولكلٍّ منها عالمه.',
-    'Fünf Projekte, fünf eigene Welten.',
+    'Nine projects, nine different worlds.',
+    'تسعة مشاريع، ولكلّ منها عالمه.',
+    'Neun Projekte, neun eigene Welten.',
   );
 
   // Work
@@ -185,9 +185,9 @@ class AppStrings {
     'Wähle ein Projekt, um seine Werkzeuge zu sehen, oder ein Werkzeug, um seine Projekte zu sehen.',
   );
   static String get skillElsewhere => get(
-    'Part of my toolkit, outside these five projects.',
-    'ضمن أدواتي، خارج هذه المشاريع الخمسة.',
-    'Teil meines Werkzeugkastens, außerhalb dieser fünf Projekte.',
+    'Part of my toolkit, outside the projects shown here.',
+    'ضمن أدواتي، خارج المشاريع المعروضة هنا.',
+    'Teil meines Werkzeugkastens, außerhalb der hier gezeigten Projekte.',
   );
 
   // Path
@@ -328,6 +328,11 @@ class AppStrings {
   static String get learned =>
       get('What I learned', 'ماذا تعلّمت', 'Was ich gelernt habe');
   static String get screens => get('Screens', 'الشاشات', 'Screens');
+  static String get demoData => get(
+    'Every name and number on these screens is invented. No real records are shown.',
+    'كل الأسماء والأرقام في هذه الشاشات وهمية، ولا تظهر فيها أي سجلات حقيقية.',
+    'Alle Namen und Zahlen auf diesen Screens sind erfunden. Echte Daten werden nicht gezeigt.',
+  );
   static String get nextProject =>
       get('Next project', 'المشروع التالي', 'Nächstes Projekt');
 }
