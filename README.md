@@ -1,30 +1,29 @@
 # Thabit Budeir — Portfolio
 
-A high-performance, production-grade digital identity built with Flutter, focused on technical depth, intelligent systems, and premium user experience.
+Personal site of Thabit Budeir, built with Flutter Web.
 
-## Overview
-This portfolio serves as a showcase of engineering discipline and design sensitivity. It highlights expertise in Flutter development, AI integration (Informatics Engineering student), and UI/UX design.
+## The idea
+The brand began as a handwritten signature, so the whole site is made of its ink. About 5,200 drops write the name, turn into the monogram, a phone and a neural network as you scroll, then flood the screen and hand over to the projects.
 
-## Features
-- **Modern UI/UX**: Built with a custom design system, focusing on hierarchy and interaction quality.
-- **Multilingual Support**: Full localization for English, Arabic (RTL), and German.
-- **Performance Optimized**: Custom-painted backgrounds (Binary & AI Aura) designed for minimal rebuilds and high frame rates.
-- **Responsive Layout**: Intentional designs for mobile, tablet, and desktop.
-- **Accessibility Focused**: Supports reduced motion preferences and keyboard navigation.
-- **Flagship Project — AURIX**: A technical case study of a Flutter + Laravel + AI ecosystem.
+## What is on the page
+- **Opening scene**: scroll-driven particle morph that parts around the pointer.
+- **Work**: every project fills the screen in its own colours and has its own case study page.
+- **Decision engine**: the TOPSIS ranking used in AURIX, running live with adjustable weights.
+- **Skills**: choose a project to see its tools, or a tool to see its projects.
+- **Path and certificates**: a drawn timeline and the original certificates.
+- **Identity**: drag from signature to logo.
+- **Contact**: a sheet the visitor can sign.
+- **Command menu** (Ctrl K), quick summary for recruiters, light and dark themes, English, Arabic (RTL) and German, reduced-motion support.
 
-## Tech Stack
-- **Frontend**: Flutter Web / Mobile
-- **State Management**: Lightweight, performance-focused architecture.
-- **Design**: Custom Design System (Typography, Spacing, Motion Tokens).
-- **Backend (Projects)**: Laravel, PostgreSQL, Firebase.
-- **AI**: Integrated MCDM (Multi-Criteria Decision Making) and AI-assisted workflows.
-
-## Project Structure
-- `lib/core`: Foundation of the app — theme, animations, localization, and design system tokens.
-- `lib/data`: Models and static data for projects, certificates, and skills.
-- `lib/pages`: Feature-based UI organization.
-- `lib/core/widgets`: Reusable, performance-optimized UI components.
+## Project structure
+- `lib/core/ink`: particle field, flood shader wrapper, page transition.
+- `lib/core/scroll`: smooth wheel scrolling, pinned scenes, scroll tracking.
+- `lib/core/widgets`: dock, command menu, buttons, screen wall, lightbox.
+- `lib/data`: projects, their colours and screens, skills, path, certificates, TOPSIS.
+- `lib/pages`: home sections, case study, identity.
+- `shaders/ink_flood.frag`: ink soaking into paper.
+- `assets/ink/shapes.bin`: point clouds sampled from the brand artwork.
+- `assets/shots`: WebP copies of the images in `assets/designs` and `assets/certificates`; only these ship with the site.
 
 ## Getting Started
 

@@ -1,66 +1,77 @@
 import '../../core/localization/localized_string.dart';
 
 class Certificate {
-  final String id;
   final LocalizedString title;
   final LocalizedString organization;
-  final String date;
+  final LocalizedString detail;
   final String imageUrl;
 
-  Certificate({
-    required this.id,
+  const Certificate({
     required this.title,
     required this.organization,
-    required this.date,
+    required this.detail,
     required this.imageUrl,
   });
 }
 
-class CertificateData {
-  static List<Certificate> get certificates => [
-    Certificate(
-      id: 'uiux-unrwa',
-      title: const LocalizedString(en: 'UI/UX Design', ar: 'تصميم UI/UX'),
-      organization: const LocalizedString(en: 'UNRWA', ar: 'الأونروا'),
-      date: '2023',
-      imageUrl: 'assets/certificates/ui_ux_unrwa.jpeg',
+/// Titles, issuers and dates are copied from the certificates themselves.
+const certificates = [
+  Certificate(
+    title: LocalizedString(en: 'Claude 101', ar: 'Claude 101'),
+    organization: LocalizedString(en: 'Anthropic', ar: 'Anthropic'),
+    detail: LocalizedString(
+      en: '17 March 2026',
+      ar: '17 آذار 2026',
+      de: '17. März 2026',
     ),
-    Certificate(
-      id: 'claude-101',
-      title: const LocalizedString(en: 'Claude 101', ar: 'Claude 101'),
-      organization: const LocalizedString(en: 'Anthropic', ar: 'Anthropic'),
-      date: '2024',
-      imageUrl: 'assets/certificates/claude101.jpeg',
+    imageUrl: 'assets/shots/cert_claude101.webp',
+  ),
+  Certificate(
+    title: LocalizedString(
+      en: 'Claude Code in Action',
+      ar: 'Claude Code in Action',
     ),
-    Certificate(
-      id: 'claude-code',
-      title: const LocalizedString(
-        en: 'Claude Code in Action',
-        ar: 'Claude Code في العمل',
-      ),
-      organization: const LocalizedString(en: 'Anthropic', ar: 'Anthropic'),
-      date: '2024',
-      imageUrl: 'assets/certificates/claude_code_in_action.jpeg',
+    organization: LocalizedString(en: 'Anthropic', ar: 'Anthropic'),
+    detail: LocalizedString(
+      en: '9 March 2026',
+      ar: '9 آذار 2026',
+      de: '9. März 2026',
     ),
-    Certificate(
-      id: 'programming-advices',
-      title: const LocalizedString(
-        en: 'Software Engineering Roadmap',
-        ar: 'خارطة طريق هندسة البرمجيات',
-      ),
-      organization: const LocalizedString(
-        en: 'Programming Advices',
-        ar: 'Programming Advices',
-      ),
-      date: '2023',
-      imageUrl: 'assets/certificates/ProgrammingAdvices.png',
+    imageUrl: 'assets/shots/cert_claude_code.webp',
+  ),
+  Certificate(
+    title: LocalizedString(en: 'UI/UX design', ar: 'تصميم UI/UX'),
+    organization: LocalizedString(en: 'UNRWA', ar: 'الأونروا'),
+    detail: LocalizedString(
+      en: '100 hours, graded Excellent, 2023',
+      ar: '100 ساعة، بتقدير ممتاز، 2023',
+      de: '100 Stunden, Note „Excellent“, 2023',
     ),
-    Certificate(
-      id: 'icdl',
-      title: const LocalizedString(en: 'ICDL Certification', ar: 'شهادة ICDL'),
-      organization: const LocalizedString(en: 'ICDL', ar: 'ICDL'),
-      date: '2022',
-      imageUrl: 'assets/certificates/ICDL.png',
+    imageUrl: 'assets/shots/cert_uiux.webp',
+  ),
+  Certificate(
+    title: LocalizedString(
+      en: 'Programming Foundations, Level 1',
+      ar: 'أساسيات البرمجة، المستوى الأول',
     ),
-  ];
-}
+    organization: LocalizedString(
+      en: 'Programming Advices',
+      ar: 'Programming Advices',
+    ),
+    detail: LocalizedString(
+      en: '2 February 2026',
+      ar: '2 شباط 2026',
+      de: '2. Februar 2026',
+    ),
+    imageUrl: 'assets/shots/cert_programming_advices.webp',
+  ),
+  Certificate(
+    title: LocalizedString(
+      en: 'Computer Essentials (ICDL Base)',
+      ar: 'أساسيات الحاسوب (ICDL Base)',
+    ),
+    organization: LocalizedString(en: 'Edraak', ar: 'إدراك'),
+    detail: LocalizedString(en: '2026', ar: '2026'),
+    imageUrl: 'assets/shots/cert_computer_essentials.webp',
+  ),
+];

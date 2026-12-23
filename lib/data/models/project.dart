@@ -2,7 +2,6 @@ import '../../core/localization/localized_string.dart';
 
 class Project {
   final String id;
-  final String number;
   final LocalizedString name;
   final LocalizedString description;
   final LocalizedString longDescription;
@@ -17,14 +16,11 @@ class Project {
   final LocalizedString? security;
   final LocalizedString? performance;
   final LocalizedString? aiIntegration;
-  final String imageUrl;
-  final List<String>? galleryImages;
   final String? githubUrl;
   final String? demoUrl;
 
   Project({
     required this.id,
-    required this.number,
     required this.name,
     required this.description,
     required this.longDescription,
@@ -39,19 +35,15 @@ class Project {
     this.security,
     this.performance,
     this.aiIntegration,
-    required this.imageUrl,
-    this.galleryImages,
     this.githubUrl,
     this.demoUrl,
   });
 }
 
 class ProjectData {
-  static List<Project> get projects => [
-    // ─── 01 · AURIX · FEATURED ───────────────────────────────────────────
+  static final List<Project> projects = [
     Project(
       id: 'aurix',
-      number: '01',
       name: const LocalizedString(en: 'AURIX', ar: 'أوريكس'),
       description: const LocalizedString(
         en: 'Smart Tender Management System',
@@ -103,68 +95,9 @@ class ProjectData {
         en: 'MCDM engine ranks tenders by weighted criteria; OCR + NLP parse uploaded documents into structured data.',
         ar: 'محرك MCDM يرتب المناقصات حسب معايير موزونة؛ وتقنية OCR وNLP تحوّل المستندات المرفوعة إلى بيانات منظمة.',
       ),
-      imageUrl: 'assets/designs/AURIX/1.png',
-      galleryImages: List.generate(
-        10,
-        (i) => 'assets/designs/AURIX/${i + 1}.png',
-      ),
-      githubUrl: 'https://github.com/thabitbudeir/aurix',
     ),
-
-    // ─── 02 · Portfolio Website ─────────────────────────────────────────
-    Project(
-      id: 'portfolio',
-      number: '02',
-      name: const LocalizedString(
-        en: 'Portfolio Website',
-        ar: 'موقع البورتفوليو',
-      ),
-      description: const LocalizedString(
-        en: 'A personal portfolio website built with Flutter Web to showcase my software projects, UI/UX work, technical skills, certifications, and professional background through a modern and interactive experience.',
-        ar: 'موقع بورتفوليو شخصي مبني باستخدام Flutter Web لعرض مشاريعي البرمجية وأعمال UI/UX ومهاراتي التقنية وشهاداتي وخلفيتي المهنية ضمن تجربة حديثة وتفاعلية.',
-      ),
-      longDescription: const LocalizedString(
-        en: 'This website is a fully responsive Flutter Web application built from scratch. It presents my selected projects, UI/UX designs, certificates, skills, experience, and contact details in a technical editorial style with full EN/AR localization, dark/light themes, and smooth animations.',
-        ar: 'هذا الموقع تطبيق Flutter Web متجاوب بالكامل مبني من الصفر، يعرض مشاريعي المختارة وتصاميم UI/UX وشهاداتي ومهاراتي وخبرتي وبيانات التواصل بأسلوب تحريري تقني، مع ترجمة كاملة EN/AR ووضعي داكن/فاتح وحركات سلسة.',
-      ),
-      technologies: 'Flutter · Dart · GitHub Pages',
-      role: const LocalizedString(
-        en: 'Flutter Web Developer & Designer',
-        ar: 'مطور ويب فلاتر ومصمم',
-      ),
-      problem: const LocalizedString(
-        en: 'A static PDF resume is not enough to present the depth of real work, visual identity, and technical personality.',
-        ar: 'السيرة الذاتية الورقية البسيطة لا تكفي لعرض عمق الأعمال الحقيقية والهوية البصرية والشخصية التقنية.',
-      ),
-      solution: const LocalizedString(
-        en: 'Designed and built a fast, responsive Flutter Web portfolio with localized content (EN/AR/DE), interactive project case studies, and a cohesive technical visual system.',
-        ar: 'صممت وبنيت بورتفوليو Flutter Web سريع ومتجاوب مع محتوى مترجم (EN/AR/DE)، ودراسات حالة تفاعلية للمشاريع، ونظام بصري تقني متماسك.',
-      ),
-      architectureDesc: const LocalizedString(
-        en: 'Single-page component-based architecture: section widgets, centralized data models, localized strings, and reusable design-system primitives.',
-        ar: 'معمارية صفحة واحدة قائمة على المكونات: ويدجت لكل قسم، ونماذج بيانات مركزية، ونصوص مترجمة، ومكونات نظام تصميم قابلة لإعادة الاستخدام.',
-      ),
-      keyFeatures: const LocalizedString(
-        en: '• Full EN/AR/DE localization with RTL support\n• Dark & light themes\n• Interactive project case studies\n• Scroll animations and hover effects\n• Responsive across desktop, tablet, and mobile\n• GitHub Pages deployment',
-        ar: '• ترجمة كاملة EN/AR/DE مع دعم RTL\n• وضع داكن ووضع فاتح\n• دراسات حالة تفاعلية للمشاريع\n• حركات تمرير وتأثيرات hover\n• متجاوب مع سطح المكتب والحاسوب اللوحي والجوال\n• نشر على GitHub Pages',
-      ),
-      challenges: const LocalizedString(
-        en: 'Handling RTL layout for all sections while preserving a consistent technical visual identity on every screen size.',
-        ar: 'التعامل مع تخطيط RTL لجميع الأقسام مع الحفاظ على هوية بصرية تقنية متسقة على كل مقاسات الشاشات.',
-      ),
-      learnings: const LocalizedString(
-        en: 'Deepened my skills in Flutter Web, responsive layouts, localization architecture, and automated deployment to GitHub Pages.',
-        ar: 'طوّرت مهاراتي في Flutter Web والتخطيط المتجاوب ومعمارية الترجمة والنشر الآلي على GitHub Pages.',
-      ),
-      imageUrl: 'assets/projects/portfolio.png',
-      githubUrl: 'https://github.com/thabitbudeir',
-      demoUrl: 'https://thabitbudeir.github.io/thabit-portfolio/',
-    ),
-
-    // ─── 03 · NABDH · Shopping App ──────────────────────────────────────
     Project(
       id: 'nabdh',
-      number: '03',
       name: const LocalizedString(en: 'NABDH', ar: 'نبض'),
       description: const LocalizedString(
         en: 'Modern Shopping & E-commerce App',
@@ -203,25 +136,14 @@ class ProjectData {
         en: 'Mastered the balance between rich product data and a simple, focused UI.',
         ar: 'أتقنت الموازنة بين بيانات المنتج الغنية وواجهة بسيطة ومركّزة.',
       ),
-      imageUrl: 'assets/designs/NABDH/1.png',
-      galleryImages: List.generate(
-        9,
-        (i) => 'assets/designs/NABDH/${i + 1}.png',
-      ),
       githubUrl: 'https://github.com/thabitbudeir',
     ),
-
-    // ─── 04 · Enterprise Dashboard ──────────────────────────────────────
     Project(
       id: 'dashboard',
-      number: '04',
-      name: const LocalizedString(
-        en: 'Enterprise Dashboard',
-        ar: 'لوحة تحكم مؤسسية',
-      ),
+      name: const LocalizedString(en: 'AEVUM AI', ar: 'AEVUM AI'),
       description: const LocalizedString(
-        en: 'Advanced Data Visualization System',
-        ar: 'نظام متقدم لتصور البيانات',
+        en: 'Dashboard for monitoring AI systems',
+        ar: 'لوحة تحكم لمراقبة أنظمة الذكاء الاصطناعي',
       ),
       longDescription: const LocalizedString(
         en: 'A professional management dashboard designed for enterprise resource planning and real-time data monitoring.',
@@ -252,17 +174,9 @@ class ProjectData {
         en: 'Advanced techniques in Flutter Web optimization.',
         ar: 'تقنيات متقدمة في تحسين أداء Flutter Web.',
       ),
-      imageUrl: 'assets/designs/Dashboard UI/1.png',
-      galleryImages: List.generate(
-        8,
-        (i) => 'assets/designs/Dashboard UI/${i + 1}.png',
-      ),
     ),
-
-    // ─── 05 · Fodoora ───────────────────────────────────────────────────
     Project(
       id: 'fodoora',
-      number: '05',
       name: const LocalizedString(en: 'Fodoora', ar: 'فدورة'),
       description: const LocalizedString(
         en: 'Premium Food Delivery Concept',
@@ -297,8 +211,49 @@ class ProjectData {
         en: 'Deep dive into user psychology during ordering processes.',
         ar: 'دراسة متعمقة لعلم نفس المستخدم أثناء عمليات الطلب.',
       ),
-      imageUrl: 'assets/designs/Fodoora/fodoora.png',
-      galleryImages: ['assets/designs/Fodoora/fodoora.png'],
+    ),
+    Project(
+      id: 'portfolio',
+      name: const LocalizedString(en: 'This site', ar: 'هذا الموقع'),
+      description: const LocalizedString(
+        en: 'The site you are looking at',
+        ar: 'الموقع الذي تتصفحه الآن',
+      ),
+      longDescription: const LocalizedString(
+        en: 'This website is a fully responsive Flutter Web application built from scratch. It presents my selected projects, UI/UX designs, certificates, skills, experience, and contact details in a visual language drawn from my own signature, with full EN/AR/DE localization and dark/light themes.',
+        ar: 'هذا الموقع تطبيق Flutter Web متجاوب بالكامل مبني من الصفر، يعرض مشاريعي المختارة وتصاميم UI/UX وشهاداتي ومهاراتي وخبرتي وبيانات التواصل بلغة بصرية مستمدة من توقيعي، مع ترجمة كاملة EN/AR/DE ووضعين داكن وفاتح.',
+      ),
+      technologies: 'Flutter · Dart · GitHub Pages',
+      role: const LocalizedString(
+        en: 'Flutter Web Developer & Designer',
+        ar: 'مطور ويب فلاتر ومصمم',
+      ),
+      problem: const LocalizedString(
+        en: 'A static PDF resume is not enough to present the depth of real work, visual identity, and technical personality.',
+        ar: 'السيرة الذاتية الورقية البسيطة لا تكفي لعرض عمق الأعمال الحقيقية والهوية البصرية والشخصية التقنية.',
+      ),
+      solution: const LocalizedString(
+        en: 'Designed and built a fast, responsive Flutter Web portfolio with localized content (EN/AR/DE), interactive project case studies, and a cohesive technical visual system.',
+        ar: 'صممت وبنيت بورتفوليو Flutter Web سريع ومتجاوب مع محتوى مترجم (EN/AR/DE)، ودراسات حالة تفاعلية للمشاريع، ونظام بصري تقني متماسك.',
+      ),
+      architectureDesc: const LocalizedString(
+        en: 'Single-page component-based architecture: section widgets, centralized data models, localized strings, and reusable design-system primitives.',
+        ar: 'معمارية صفحة واحدة قائمة على المكونات: ويدجت لكل قسم، ونماذج بيانات مركزية، ونصوص مترجمة، ومكونات نظام تصميم قابلة لإعادة الاستخدام.',
+      ),
+      keyFeatures: const LocalizedString(
+        en: '• Full EN/AR/DE localization with RTL support\n• Dark & light themes\n• Interactive project case studies\n• Ink particle engine and a custom fragment shader\n• Live TOPSIS decision engine\n• Responsive across desktop, tablet, and mobile\n• GitHub Pages deployment',
+        ar: '• ترجمة كاملة EN/AR/DE مع دعم RTL\n• وضع داكن ووضع فاتح\n• دراسات حالة تفاعلية للمشاريع\n• محرك جزيئات حبر وشيدر مخصص\n• محرك قرار TOPSIS حي\n• متجاوب مع سطح المكتب والحاسوب اللوحي والجوال\n• نشر على GitHub Pages',
+      ),
+      challenges: const LocalizedString(
+        en: 'Handling RTL layout for all sections while preserving a consistent technical visual identity on every screen size.',
+        ar: 'التعامل مع تخطيط RTL لجميع الأقسام مع الحفاظ على هوية بصرية تقنية متسقة على كل مقاسات الشاشات.',
+      ),
+      learnings: const LocalizedString(
+        en: 'Deepened my skills in Flutter Web, responsive layouts, localization architecture, and automated deployment to GitHub Pages.',
+        ar: 'طوّرت مهاراتي في Flutter Web والتخطيط المتجاوب ومعمارية الترجمة والنشر الآلي على GitHub Pages.',
+      ),
+      githubUrl: 'https://github.com/thabitbudeir',
+      demoUrl: 'https://thabitbudeir.github.io/thabit-portfolio/',
     ),
   ];
 }

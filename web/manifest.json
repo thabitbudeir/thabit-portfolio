@@ -1,12 +1,12 @@
 {
-    "name": "Thabit Budeir — Portfolio",
+    "name": "Thabit Budeir",
     "short_name": "Thabit",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#101214",
-    "theme_color": "#1A1D21",
+    "background_color": "#EDEFF8",
+    "theme_color": "#EDEFF8",
     "description": "Portfolio of Thabit Budeir, Flutter Developer & AI Engineer.",
-    "orientation": "portrait-primary",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

@@ -1,58 +1,65 @@
-import '../../core/localization/app_strings.dart';
+import '../../core/localization/localized_string.dart';
 
-class SkillCategory {
+class Skill {
   final String id;
-  final String number;
-  final String name;
-  final String description;
-  final List<String> skills;
+  final LocalizedString name;
 
-  SkillCategory({
-    required this.id,
-    required this.number,
-    required this.name,
-    this.description = '',
-    required this.skills,
-  });
+  /// Ids of the projects it was used in.
+  final Set<String> projects;
+  const Skill(this.id, this.name, this.projects);
 }
 
-class SkillData {
-  static List<SkillCategory> get categories => [
-    SkillCategory(
-      id: 'mobile',
-      number: '01',
-      name: AppStrings.skillMobile,
-      skills: ['Flutter', 'Dart', 'GetX', 'REST APIs', 'Dio'],
+const skills = [
+  Skill('flutter', LocalizedString(en: 'Flutter', ar: 'Flutter'), {
+    'aurix', 'portfolio', 'nabdh', 'dashboard', //
+  }),
+  Skill('dart', LocalizedString(en: 'Dart', ar: 'Dart'), {
+    'aurix', 'portfolio', 'nabdh', 'dashboard', //
+  }),
+  Skill('uiux', LocalizedString(en: 'UI/UX', ar: 'تصميم UI/UX'), {
+    'aurix',
+    'portfolio',
+    'nabdh',
+    'dashboard',
+    'fodoora',
+  }),
+  Skill('figma', LocalizedString(en: 'Figma', ar: 'Figma'), {
+    'aurix', 'nabdh', 'dashboard', 'fodoora', //
+  }),
+  Skill('getx', LocalizedString(en: 'GetX', ar: 'GetX'), {'aurix'}),
+  Skill('rest', LocalizedString(en: 'REST APIs', ar: 'REST APIs'), {
+    'aurix', 'nabdh', //
+  }),
+  Skill('laravel', LocalizedString(en: 'Laravel', ar: 'Laravel'), {'aurix'}),
+  Skill('firebase', LocalizedString(en: 'Firebase', ar: 'Firebase'), {
+    'aurix', 'nabdh', //
+  }),
+  Skill('postgres', LocalizedString(en: 'PostgreSQL', ar: 'PostgreSQL'), {
+    'aurix', //
+  }),
+  Skill('mysql', LocalizedString(en: 'MySQL', ar: 'MySQL'), {}),
+  Skill(
+    'decision',
+    LocalizedString(
+      en: 'Decision systems',
+      ar: 'أنظمة القرار',
+      de: 'Entscheidungssysteme',
     ),
-    SkillCategory(
-      id: 'backend',
-      number: '02',
-      name: AppStrings.skillBackend,
-      skills: ['Laravel', 'REST APIs', 'Firebase'],
+    {'aurix'},
+  ),
+  Skill('ocr', LocalizedString(en: 'OCR', ar: 'OCR'), {'aurix'}),
+  Skill('rag', LocalizedString(en: 'RAG', ar: 'RAG'), {}),
+  Skill(
+    'systems',
+    LocalizedString(
+      en: 'Design systems',
+      ar: 'أنظمة التصميم',
+      de: 'Designsysteme',
     ),
-    SkillCategory(
-      id: 'databases',
-      number: '03',
-      name: AppStrings.skillDatabases,
-      skills: ['MySQL', 'PostgreSQL'],
-    ),
-    SkillCategory(
-      id: 'ai',
-      number: '04',
-      name: AppStrings.skillAI,
-      skills: ['AI', 'OCR', 'RAG', 'Decision Systems'],
-    ),
-    SkillCategory(
-      id: 'design',
-      number: '05',
-      name: AppStrings.skillDesign,
-      skills: ['UI/UX', 'Figma', 'Design Systems'],
-    ),
-    SkillCategory(
-      id: 'tools',
-      number: '06',
-      name: AppStrings.skillTools,
-      skills: ['Git', 'GitHub', 'VS Code'],
-    ),
-  ];
-}
+    {'aurix', 'portfolio', 'nabdh', 'dashboard', 'fodoora'},
+  ),
+  Skill('dio', LocalizedString(en: 'Dio', ar: 'Dio'), {}),
+  Skill('git', LocalizedString(en: 'Git & GitHub', ar: 'Git & GitHub'), {
+    'aurix', 'portfolio', 'nabdh', //
+  }),
+];

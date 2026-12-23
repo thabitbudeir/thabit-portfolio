@@ -1,0 +1,187 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+
+/// Mouse wheels jump ~100px per notch, which would make scroll-driven scenes
+/// stutter. Large deltas are eased; small ones (trackpads) pass straight through.
+class SmoothScrollController extends ScrollController {
+  @override
+  ScrollPosition createScrollPosition(
+    ScrollPhysics physics,
+    ScrollContext context,
+    ScrollPosition? oldPosition,
+  ) {
+    return _SmoothScrollPosition(
+      physics: physics,
+      context: context,
+      oldPosition: oldPosition,
+    );
+  }
+}
+
+class _SmoothScrollPosition extends ScrollPositionWithSingleContext {
+  _SmoothScrollPosition({
+    required super.physics,
+    required super.context,
+    super.oldPosition,
+  });
+
+  double? _target;
+
+  @override
+  void pointerScroll(double delta) {
+    final calm = MediaQuery.disableAnimationsOf(context.storageContext);
+    if (delta.abs() < 40 || calm) {
+      _target = null;
+      super.pointerScroll(delta);
+      return;
+    }
+    final from = activity is DrivenScrollActivity && _target != null
+        ? _target!
+        : pixels;
+    final target = math.min(
+      maxScrollExtent,
+      math.max(minScrollExtent, from + delta),
+    );
+    if (target == pixels) return;
+    _target = target;
+    animateTo(
+      target,
+      duration: const Duration(milliseconds: 420),
+      curve: Curves.easeOutCubic,
+    );
+  }
+}
+
+/// Gives sections access to the page's scroll position.
+class ScrollScope extends InheritedWidget {
+  final ScrollController controller;
+  const ScrollScope({
+    super.key,
+    required this.controller,
+    required super.child,
+  });
+
+  static ScrollController of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ScrollScope>()!.controller;
+
+  @override
+  bool updateShouldNotify(ScrollScope old) => old.controller != controller;
+}
+
+/// Position of [context]'s box in scroll coordinates, whatever the current
+/// offset. Null until the box has been laid out.
+double? contentTopOf(BuildContext context) {
+  final box = context.findRenderObject();
+  if (box is! RenderBox || !box.attached || !box.hasSize) return null;
+  return RenderAbstractViewport.maybeOf(box)?.getOffsetToReveal(box, 0).offset;
+}
+
+/// Where a section sits in the viewport right now.
+@immutable
+class Track {
+  /// Distance from the top of the viewport to the top of the section.
+  final double top;
+  final double height;
+  final double viewport;
+  const Track(this.top, this.height, this.viewport);
+
+  /// 0 when the top edge enters at the bottom, 1 when it reaches [at] of the
+  /// viewport height.
+  double entered({double at = 0.35}) =>
+      ((viewport - top) / (viewport * (1 - at))).clamp(0.0, 1.0);
+
+  /// 0 when the section first appears, 1 when it has left.
+  double get through =>
+      ((viewport - top) / (viewport + height)).clamp(0.0, 1.0);
+}
+
+/// Rebuilds its child with its [Track] while it is near the viewport.
+class ScrollTrack extends StatefulWidget {
+  final Widget Function(BuildContext context, Track track) builder;
+  const ScrollTrack({super.key, required this.builder});
+
+  @override
+  State<ScrollTrack> createState() => _ScrollTrackState();
+}
+
+class _ScrollTrackState extends State<ScrollTrack> {
+  ScrollController? _controller;
+  bool _near = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = ScrollScope.of(context);
+    if (next != _controller) {
+      _controller?.removeListener(_onScroll);
+      _controller = next..addListener(_onScroll);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.removeListener(_onScroll);
+    super.dispose();
+  }
+
+  Track _measure() {
+    final vh = context.mounted ? MediaQuery.sizeOf(context).height : 0.0;
+    final top = contentTopOf(context);
+    final box = context.findRenderObject() as RenderBox?;
+    if (top == null || !_controller!.hasClients) return Track(vh * 2, 1, vh);
+    return Track(top - _controller!.offset, box!.size.height, vh);
+  }
+
+  void _onScroll() {
+    final t = _measure();
+    final near =
+        t.top < t.viewport * 1.25 && t.top + t.height > -t.viewport * 0.25;
+    if (near || _near) setState(() {});
+    _near = near;
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _measure());
+}
+
+/// Holds a viewport-high child in place for [extra] pixels of scrolling and
+/// reports how far through that hold the page is.
+class Pinned extends StatelessWidget {
+  final double extra;
+  final Widget Function(BuildContext context, double scrolled) builder;
+  const Pinned({super.key, required this.extra, required this.builder});
+
+  @override
+  Widget build(BuildContext context) {
+    final vh = MediaQuery.sizeOf(context).height;
+    return SizedBox(
+      height: vh + extra,
+      child: ScrollTrack(
+        builder: (context, track) {
+          final hold = (-track.top).clamp(0.0, extra);
+          return Align(
+            alignment: Alignment.topCenter,
+            child: Transform.translate(
+              offset: Offset(0, hold),
+              child: SizedBox(
+                height: vh,
+                width: double.infinity,
+                child: builder(context, hold),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
