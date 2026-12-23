@@ -27,7 +27,7 @@ flutter:
   assets:
     - assets/ink/
     - assets/shots/
-    - assets/logos/sham_university.png
+    - assets/logos/aspu.png
     - assets/logos/unrwa.png
     - assets/logos/gapar.png
     - assets/logos/hussainiyah_committee.png

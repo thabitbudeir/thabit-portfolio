@@ -24,7 +24,7 @@ const pathSteps = [
   PathStep(
     year: '2021',
     ongoing: true,
-    logo: 'assets/logos/sham_university.png',
+    logo: 'assets/logos/aspu.png',
     title: LocalizedString(
       en: 'Informatics engineering, AI specialisation',
       ar: 'هندسة معلوماتية، تخصص ذكاء اصطناعي',
