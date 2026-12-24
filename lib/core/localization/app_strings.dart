@@ -95,9 +95,9 @@ class AppStrings {
     'OCR und Sprachverarbeitung lesen die Dokumente. Entscheidungsalgorithmen wägen ab und begründen das Ergebnis.',
   );
   static String get workTitle => get(
-    'Nine projects, nine different worlds.',
-    'تسعة مشاريع، ولكلّ منها عالمه.',
-    'Neun Projekte, neun eigene Welten.',
+    'Five projects, five different worlds.',
+    'خمسة مشاريع، ولكلّ منها عالمه.',
+    'Fünf Projekte, fünf eigene Welten.',
   );
 
   // Work

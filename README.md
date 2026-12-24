@@ -24,7 +24,7 @@ The brand began as a handwritten signature, so the whole site is made of its ink
 - `shaders/ink_flood.frag`: ink soaking into paper.
 - `assets/ink/shapes.bin`: point clouds sampled from the brand artwork.
 - `assets/brand`: the TB mark as SVG and PNG, for use outside the site.
-- `assets/shots`: WebP copies of the images in `assets/designs` and `assets/certificates`, plus screens of the four GAPAR platforms taken locally with invented data; only these ship with the site.
+- `assets/shots`: WebP copies of the images in `assets/designs` and `assets/certificates`; only these ship with the site.
 
 ## Getting Started
 

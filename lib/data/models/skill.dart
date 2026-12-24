@@ -22,21 +22,15 @@ const skills = [
     'nabdh',
     'dashboard',
     'fodoora',
-    'campaigns',
-    'athar',
-    'archive',
-    'proposals',
   }),
   Skill('figma', LocalizedString(en: 'Figma', ar: 'Figma'), {
     'aurix', 'nabdh', 'dashboard', 'fodoora', //
   }),
   Skill('getx', LocalizedString(en: 'GetX', ar: 'GetX'), {'aurix'}),
   Skill('rest', LocalizedString(en: 'REST APIs', ar: 'REST APIs'), {
-    'aurix', 'nabdh', 'archive', 'athar', //
+    'aurix', 'nabdh', //
   }),
-  Skill('php', LocalizedString(en: 'PHP', ar: 'PHP'), {
-    'campaigns', 'athar', 'archive', 'proposals', //
-  }),
+  Skill('php', LocalizedString(en: 'PHP', ar: 'PHP'), {}),
   Skill('laravel', LocalizedString(en: 'Laravel', ar: 'Laravel'), {'aurix'}),
   Skill('firebase', LocalizedString(en: 'Firebase', ar: 'Firebase'), {
     'aurix', 'nabdh', //
@@ -44,10 +38,8 @@ const skills = [
   Skill('postgres', LocalizedString(en: 'PostgreSQL', ar: 'PostgreSQL'), {
     'aurix', //
   }),
-  Skill('mysql', LocalizedString(en: 'MySQL', ar: 'MySQL'), {
-    'campaigns', 'athar', 'archive', 'proposals', //
-  }),
-  Skill('react', LocalizedString(en: 'React', ar: 'React'), {'archive'}),
+  Skill('mysql', LocalizedString(en: 'MySQL', ar: 'MySQL'), {}),
+  Skill('react', LocalizedString(en: 'React', ar: 'React'), {}),
   Skill(
     'decision',
     LocalizedString(
