@@ -50,9 +50,9 @@ class _Summary extends StatelessWidget {
       (
         AppStrings.sumNow,
         AppStrings.get(
-          'Software developer and AI specialist at GAPAR, in charge of four live platforms, B2 English course at UNRWA, volunteer developer at the Community Development Committee in Al-Husseiniyah camp',
-          'مطوّر برمجيات ومختص ذكاء اصطناعي في الهيئة العامة للاجئين الفلسطينيين العرب، ومسؤول عن أربع منصات عاملة فيها، وأتدرّب على الإنكليزية مستوى B2 في الأونروا، ومطوّر متطوّع في لجنة التنمية المجتمعية في مخيم الحسينية',
-          'Softwareentwicklung und KI bei GAPAR, verantwortlich für vier Plattformen, Englischkurs B2 bei UNRWA, ehrenamtlicher Entwickler im Komitee für Gemeindeentwicklung in Al-Husseiniyah',
+          'Member of the Projects Department at the General Authority for Palestinian Arab Refugees (software and AI), B2 English course at UNRWA',
+          'عضو في قسم المشاريع في الهيئة العامة للاجئين الفلسطينيين العرب (برمجيات وذكاء اصطناعي)، وأتدرّب على الإنكليزية مستوى B2 في الأونروا',
+          'Mitglied der Projektabteilung der Generalbehörde für palästinensische Flüchtlinge (Software und KI), Englischkurs B2 bei UNRWA',
         ),
       ),
       (

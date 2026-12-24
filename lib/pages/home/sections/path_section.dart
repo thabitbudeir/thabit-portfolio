@@ -165,8 +165,8 @@ class _Step extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  step.ongoing && step.year != null
-                      ? '${step.place.value} (${step.year} – ${AppStrings.untilNow})'
+                  step.year != null && (step.ongoing || step.until != null)
+                      ? '${step.place.value} (${step.year} – ${step.until?.value ?? AppStrings.untilNow})'
                       : step.place.value,
                   style: context.body(
                     size: 16,

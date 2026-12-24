@@ -17,8 +17,8 @@ class Links {
   /// Resolved against the page, so it works under any base href. Raise `v` with
   /// every new CV: browsers keep showing the old file while its address is the same.
   static String get cv => kIsWeb
-      ? Uri.base.resolve('assets/assets/Thabit_Budeir_CV_EN.pdf?v=2').toString()
-      : '${site}assets/assets/Thabit_Budeir_CV_EN.pdf?v=2';
+      ? Uri.base.resolve('assets/assets/Thabit_Budeir_CV_EN.pdf?v=3').toString()
+      : '${site}assets/assets/Thabit_Budeir_CV_EN.pdf?v=3';
 
   static Future<void> open(BuildContext context, String url) async {
     var ok = false;

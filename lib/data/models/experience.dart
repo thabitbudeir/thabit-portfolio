@@ -7,6 +7,9 @@ class PathStep {
   final LocalizedString place;
   final LocalizedString body;
   final bool ongoing;
+
+  /// When something that started in [year] ended, if it is over.
+  final LocalizedString? until;
   final String? logo;
 
   const PathStep({
@@ -15,6 +18,7 @@ class PathStep {
     required this.place,
     required this.body,
     this.ongoing = false,
+    this.until,
     this.logo,
   });
 }
@@ -57,7 +61,7 @@ const pathSteps = [
   ),
   PathStep(
     year: '2025',
-    ongoing: true,
+    until: LocalizedString(en: 'June 2026', ar: 'حزيران 2026', de: 'Juni 2026'),
     logo: 'assets/logos/hussainiyah_committee.png',
     title: LocalizedString(
       en: 'Volunteer developer',
@@ -70,9 +74,9 @@ const pathSteps = [
       de: 'Komitee für Gemeindeentwicklung, Lager Al-Husseiniyah',
     ),
     body: LocalizedString(
-      en: 'Building a population statistics platform and mobile apps, and checking the data that goes into them.',
-      ar: 'بناء منصة إحصاء سكاني وتطبيقات جوال، وتدقيق البيانات التي تدخل إليها.',
-      de: 'Aufbau einer Plattform für Bevölkerungsstatistik und mobiler Apps, inklusive Prüfung der Daten.',
+      en: 'Worked on a population statistics platform and mobile apps, and checked the data that went into them.',
+      ar: 'عملت على منصة إحصاء سكاني وتطبيقات جوال، ودقّقت البيانات التي تدخل إليها.',
+      de: 'Arbeit an einer Plattform für Bevölkerungsstatistik und an mobilen Apps, inklusive Prüfung der Daten.',
     ),
   ),
   PathStep(
@@ -97,18 +101,18 @@ const pathSteps = [
     ongoing: true,
     logo: 'assets/logos/gapar.png',
     title: LocalizedString(
-      en: 'Software developer and AI specialist',
-      ar: 'مطوّر برمجيات ومختص ذكاء اصطناعي',
-      de: 'Softwareentwicklung und KI',
+      en: 'Member of the Projects Department',
+      ar: 'عضو في قسم المشاريع',
+      de: 'Mitglied der Projektabteilung',
     ),
     place: LocalizedString(
       en: 'General Authority for Palestinian Arab Refugees',
       ar: 'الهيئة العامة للاجئين الفلسطينيين العرب (GAPAR)',
     ),
     body: LocalizedString(
-      en: 'My current job, in the digital transformation work. I am fully responsible for four live platforms, from idea to launch and upkeep: Relief Campaigns, Athar, the Archive and the Proposals Portal.',
-      ar: 'عملي الحالي ضمن التحول الرقمي. أنا المسؤول بالكامل عن أربع منصات عاملة، من الفكرة إلى الإطلاق والمتابعة: الحملات وأثر والأرشيف وبوابة المقترحات.',
-      de: 'Meine aktuelle Stelle in der digitalen Transformation. Ich verantworte vier aktive Plattformen, von der Idee bis zum Betrieb: Kampagnen, Athar, das Archiv und das Projektportal.',
+      en: 'My current job, as a software developer and AI specialist. I develop the authority\'s systems and fix their errors.',
+      ar: 'عملي الحالي، مطوّر برمجيات ومختص ذكاء اصطناعي. أطوّر أنظمة الهيئة وأصلح أخطاءها.',
+      de: 'Meine aktuelle Stelle, in Softwareentwicklung und KI. Ich entwickle die Systeme der Behörde weiter und behebe Fehler.',
     ),
   ),
   PathStep(
